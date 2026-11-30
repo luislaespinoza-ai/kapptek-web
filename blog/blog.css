@@ -131,3 +131,18 @@ html[lang="en"] [data-l="en"] { display: revert; }
   html { scroll-behavior: auto; }
   .pill, .post-card { transition: none; }
 }
+
+/* Collapsible cookie list (privacy policy) */
+.cookie-list { margin-top: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--mist); padding: 0 20px; }
+.cookie-list summary { cursor: pointer; padding: 16px 0; font-size: 16px; font-weight: 700; color: var(--navy); }
+.cookie-list summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; border-radius: 4px; }
+.cookie-list[open] { padding-bottom: 20px; }
+.cookie-list h3 { margin-top: 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); }
+.cookie-list .table-scroll { margin-top: 10px; overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+.cookie-list table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+.cookie-list th, .cookie-list td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.cookie-list th { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--navy); }
+.cookie-list tbody tr:last-child td { border-bottom: 0; }
+.cookie-list code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; white-space: nowrap; }
+.cookie-list .table-scroll + h3 { margin-top: 24px; }
+.post-body .cookie-list .cookie-note { margin-top: 16px; font-size: 14px; line-height: 1.5; }
