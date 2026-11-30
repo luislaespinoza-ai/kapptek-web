@@ -86,12 +86,16 @@ p { margin: 0; }
 .hero .pill-light { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.55); box-shadow: none; }
 .hero .pill-light:hover { background: rgba(255,255,255,0.2); border-color: #fff; }
 .announce { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px 6px 6px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate); text-decoration: none; box-shadow: 0 1px 4px rgba(var(--dark-rgb),0.08); }
-.announce b { background: var(--orange); color: var(--cta-ink); border-radius: 999px; padding: 4px 10px; font-size: 10.5px; }
+.announce b { background: var(--orange); color: var(--cta-ink); border-radius: 999px; padding: 5px 10px 4px; font-size: 10.5px; line-height: 1; }
 .announce i { font-style: normal; color: var(--ink); }
 .hero h1 { font-size: clamp(42px, 7.4vw, 88px); font-weight: 900; letter-spacing: -0.045em; line-height: 0.98; margin: 34px auto 0; max-width: 12.5em; }
 .hero-lead { font-size: clamp(18px, 2vw, 21px); color: rgba(255,255,255,0.88); max-width: 33em; margin: 30px auto 0; }
 .hero-lead b { color: #fff; font-weight: 700; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 36px; }
+.hero-free { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.9); text-decoration: none; }
+.hero-free b { background: rgba(255,255,255,0.16); color: #fff; border-radius: 999px; padding: 6px 11px 5px; font-size: 10.5px; line-height: 1; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.hero-free i { font-style: normal; font-weight: 700; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.hero-free:hover i { color: var(--orange); }
 .console { text-align: left; max-width: 860px; margin: 64px auto 0; background: rgba(var(--dark-rgb),0.86); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.16); color: #fff; border-radius: 24px; padding: 0 0 22px; box-shadow: 0 40px 80px -40px rgba(0,0,0,0.7); overflow: hidden; }
 .console-bar { display: flex; align-items: center; gap: 10px; padding: 14px 22px; border-bottom: 1px solid rgba(255,255,255,0.12); font-family: var(--font-mono); font-size: 12.5px; color: rgba(255,255,255,0.75); }
 .console-bar .live { width: 9px; height: 9px; border-radius: 50%; background: var(--seafoam); box-shadow: 0 0 0 4px rgba(var(--accent-rgb),0.25); }
@@ -112,7 +116,7 @@ p { margin: 0; }
 /* Section headings */
 section { padding: 96px 0; }
 .head-center { text-align: center; max-width: 780px; margin: 0 auto 52px; }
-.tag { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 999px; padding: 6px 14px; background: var(--mist); color: var(--slate); margin-bottom: 20px; }
+.tag { display: inline-flex; align-items: center; font-size: 11.5px; line-height: 1; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 999px; padding: 8px 14px 7px; background: var(--mist); color: var(--slate); margin-bottom: 20px; }
 .tag-solid { background: var(--teal); color: #fff; }
 .tag-accent { background: var(--orange); color: var(--cta-ink); }
 .head-center h2, .head-left h2 { font-size: clamp(30px, 4.4vw, 50px); font-weight: 900; letter-spacing: -0.035em; line-height: 1.05; }
@@ -461,6 +465,7 @@ section { padding: 96px 0; }
       <a class="pill pill-orange" href="#contacto" data-i18n="cta.demo">Solicitar una demostración</a>
       <a class="pill pill-light" href="#soluciones" data-i18n="cta.solutions">Ver soluciones</a>
     </div>
+    <a class="hero-free" href="#opc-enlace"><b data-i18n="hf.tag">Gratis</b><span data-i18n="hf.text">OPC Enlace diagnostica y corrige su comunicación OPC.</span><i data-i18n="hf.link">Descargar →</i></a>
 
     <div class="console" aria-label="Ejemplo ilustrativo">
       <div class="console-bar"><span class="live"></span><span data-i18n="co.title">OTR Agent · modo Automático</span><span data-i18n="co.note">Ejemplo ilustrativo</span></div>
@@ -910,6 +915,7 @@ section { padding: 96px 0; }
   var EN = {
     "nav.solutions": "Solutions", "nav.approach": "Approach", "nav.about": "About us", "nav.contact": "Contact", "nav.menu": "Menu",
     "cta.demo.short": "Request a demo", "cta.demo": "Request a demonstration", "cta.solutions": "See solutions", "cta.more": "Request demo", "cta.talk": "Let's talk",
+    "hf.tag": "Free", "hf.text": "OPC Enlace diagnoses and fixes your OPC communication.", "hf.link": "Download →",
     "an.new": "New", "an.text": "OTR Agent: operational virtual agent, 24x7", "an.link": "See solutions →",
     "hero.title": "Your plant at its <span class=\"grad\">best operating point.</span>",
     "hero.lead": "Measure, balance, diagnose and control the process in real time. <b>Kapptek</b> optimizes mineral processing plants with AI applied to the process, shift after shift.",
@@ -1105,19 +1111,10 @@ section { padding: 96px 0; }
   });
 
   // ---------- OPC Enlace download request: corporate email only ----------
-  // The request is registered in a HubSpot form; then a mailer service sends the download link by email.
+  // The request is registered in a HubSpot form; HubSpot then sends the download link by email.
   var HUBSPOT_PORTAL_ID = "52380381";
   var HUBSPOT_FORM_ID = "37c2c72f-6740-4b2e-9d52-1929bd4694ea";
   var HUBSPOT_SUBMIT_URL = "https://api.hsforms.com/submissions/v3/integration/submit/" + HUBSPOT_PORTAL_ID + "/" + HUBSPOT_FORM_ID;
-  var MAILER_URL = "https://script.google.com/macros/s/AKfycbyZzxYXOKupj0xMozvNl-snd7_o6ZhRDMZgIpf2DJS7mVOb89nu6NLRGjx7_Q9ftuk/exec";
-
-  // Asks the mailer to send the download link. The reply cannot be read across origins,
-  // so the request is sent without waiting for it.
-  function requestDownloadEmail(data, trap) {
-    var body = JSON.stringify({ firstname: data.firstname, email: data.email, language: currentLang, website: trap });
-    return fetch(MAILER_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body })
-      .catch(function () { /* the request stays registered in HubSpot for manual follow-up */ });
-  }
   var FREE_EMAIL_PROVIDERS = ["gmail", "googlemail", "hotmail", "outlook", "live", "msn", "yahoo", "ymail", "rocketmail", "icloud", "me", "mac", "aol", "proton", "protonmail", "pm", "gmx", "mail", "email", "yandex", "zoho", "hey", "tutanota", "tuta", "fastmail", "inbox", "qq", "163", "126", "terra", "uol", "bol", "vtr", "live"];
   var downloadForm = document.getElementById("download-form");
   var downloadStatus = document.getElementById("download-status");
@@ -1165,7 +1162,6 @@ section { padding: 96px 0; }
     fetch(HUBSPOT_SUBMIT_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
       .then(function (response) {
         if (response.ok) {
-          requestDownloadEmail(data, trap);
           showDownloadStatus("", false);
           downloadForm.reset();
           downloadReady.classList.add("is-on");
