@@ -86,14 +86,14 @@ p { margin: 0; }
 .hero .pill-light { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.55); box-shadow: none; }
 .hero .pill-light:hover { background: rgba(255,255,255,0.2); border-color: #fff; }
 .announce { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px 6px 6px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate); text-decoration: none; box-shadow: 0 1px 4px rgba(var(--dark-rgb),0.08); }
-.announce b { background: var(--orange); color: var(--cta-ink); border-radius: 999px; padding: 5px 10px 4px; font-size: 10.5px; line-height: 1; }
+.announce b { background: var(--orange); color: var(--cta-ink); border-radius: 999px; padding: 5px 10px; font-size: 10.5px; line-height: 11px; }
 .announce i { font-style: normal; color: var(--ink); }
 .hero h1 { font-size: clamp(42px, 7.4vw, 88px); font-weight: 900; letter-spacing: -0.045em; line-height: 0.98; margin: 34px auto 0; max-width: 12.5em; }
 .hero-lead { font-size: clamp(18px, 2vw, 21px); color: rgba(255,255,255,0.88); max-width: 33em; margin: 30px auto 0; }
 .hero-lead b { color: #fff; font-weight: 700; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 36px; }
 .hero-free { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.9); text-decoration: none; }
-.hero-free b { background: rgba(255,255,255,0.16); color: #fff; border-radius: 999px; padding: 6px 11px 5px; font-size: 10.5px; line-height: 1; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.hero-free b { background: rgba(255,255,255,0.16); color: #fff; border-radius: 999px; padding: 6px 11px; font-size: 10.5px; line-height: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
 .hero-free i { font-style: normal; font-weight: 700; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
 .hero-free:hover i { color: var(--orange); }
 .console { text-align: left; max-width: 860px; margin: 64px auto 0; background: rgba(var(--dark-rgb),0.86); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.16); color: #fff; border-radius: 24px; padding: 0 0 22px; box-shadow: 0 40px 80px -40px rgba(0,0,0,0.7); overflow: hidden; }
@@ -116,7 +116,7 @@ p { margin: 0; }
 /* Section headings */
 section { padding: 96px 0; }
 .head-center { text-align: center; max-width: 780px; margin: 0 auto 52px; }
-.tag { display: inline-flex; align-items: center; font-size: 11.5px; line-height: 1; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 999px; padding: 8px 14px 7px; background: var(--mist); color: var(--slate); margin-bottom: 20px; }
+.tag { display: inline-flex; align-items: center; font-size: 11.5px; line-height: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 999px; padding: 8px 14px; background: var(--mist); color: var(--slate); margin-bottom: 20px; }
 .tag-solid { background: var(--teal); color: #fff; }
 .tag-accent { background: var(--orange); color: var(--cta-ink); }
 .head-center h2, .head-left h2 { font-size: clamp(30px, 4.4vw, 50px); font-weight: 900; letter-spacing: -0.035em; line-height: 1.05; }
@@ -210,6 +210,9 @@ section { padding: 96px 0; }
 .field textarea { min-height: 110px; resize: vertical; }
 .form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 .form-status { font-size: 14px; color: var(--slate); flex: 1 1 220px; }
+.form-status.is-error { color: #b42318; font-weight: 600; }
+.form-wrap { min-width: 0; }
+.form-ready { grid-column: 1 / -1; margin-top: 0; }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); padding: 44px 0 36px; font-size: 14.5px; color: var(--slate); }
@@ -710,7 +713,7 @@ section { padding: 96px 0; }
     <div class="dl-card">
       <h3 data-i18n="dl.title">Descargar OPC Enlace</h3>
       <p data-i18n="dl.lead">Complete sus datos y recibirá el enlace de descarga en su correo corporativo.</p>
-      <form class="dl-form" id="download-form" novalidate>
+      <form class="dl-form" id="download-form" data-clarity-mask="true" novalidate>
         <div class="field"><label for="d-first" data-i18n="fm.name">Nombre</label><input id="d-first" name="firstname" type="text" autocomplete="given-name" required></div>
         <div class="field"><label for="d-last" data-i18n="dl.last">Apellido</label><input id="d-last" name="lastname" type="text" autocomplete="family-name" required></div>
         <div class="field"><label for="d-role" data-i18n="dl.role">Cargo</label><input id="d-role" name="role" type="text" autocomplete="organization-title" required></div>
@@ -861,11 +864,15 @@ section { padding: 96px 0; }
           <div><small data-i18n="ct.mail">Correo</small><a href="mailto:info@kapptek.com">info@kapptek.com</a></div>
         </div>
       </div>
-      <form class="form" id="contact-form" novalidate>
-        <div class="field"><label for="f-name" data-i18n="fm.name">Nombre</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
-        <div class="field"><label for="f-company" data-i18n="fm.company">Empresa</label><input id="f-company" name="company" type="text" autocomplete="organization"></div>
+      <div class="form-wrap">
+      <form class="form" id="contact-form" data-clarity-mask="true" novalidate>
+        <div class="field"><label for="f-first" data-i18n="fm.name">Nombre</label><input id="f-first" name="firstname" type="text" autocomplete="given-name" required></div>
+        <div class="field"><label for="f-last" data-i18n="dl.last">Apellido</label><input id="f-last" name="lastname" type="text" autocomplete="family-name" required></div>
+        <div class="field"><label for="f-company" data-i18n="fm.company.opt">Empresa (opcional)</label><input id="f-company" name="company" type="text" autocomplete="organization"></div>
+        <div class="field"><label for="f-role" data-i18n="fm.role.opt">Cargo (opcional)</label><input id="f-role" name="role" type="text" autocomplete="organization-title"></div>
         <div class="field"><label for="f-email" data-i18n="fm.email">Correo electrónico</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="f-topic" data-i18n="fm.topic">Área de interés</label>
+        <div class="field"><label for="f-country" data-i18n="fm.country.opt">País (opcional)</label><input id="f-country" name="country" type="text" autocomplete="country-name"></div>
+        <div class="field full"><label for="f-topic" data-i18n="fm.topic">Área de interés</label>
           <select id="f-topic" name="topic">
             <option value="OTR Agent">OTR Agent</option>
             <option value="Serie ID">Serie ID</option>
@@ -877,11 +884,16 @@ section { padding: 96px 0; }
           </select>
         </div>
         <div class="field full"><label for="f-message" data-i18n="fm.message">Mensaje</label><textarea id="f-message" name="message" required></textarea></div>
+        <div class="dl-trap" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <div class="form-foot">
-          <button type="submit" class="pill pill-orange" data-i18n="fm.send">Preparar correo</button>
-          <p class="form-status" id="form-status" role="status" data-i18n="fm.hint">El botón abre su aplicación de correo con el mensaje listo para enviar.</p>
+          <button type="submit" class="pill pill-orange" data-i18n="fm.send">Enviar mensaje</button>
+          <p class="form-status" id="form-status" role="status" data-i18n="fm.hint">Le responderemos a su correo.</p>
+        </div>
+        <div class="dl-ready form-ready" id="form-ready">
+          <p data-i18n="fm.ready"><b>Recibimos su mensaje.</b> Le responderemos a su correo a la brevedad.</p>
         </div>
       </form>
+      </div>
     </div>
   </div>
 </section>
@@ -903,7 +915,7 @@ section { padding: 96px 0; }
         <ul><li><a href="#enfoque" data-i18n="nav.approach">Enfoque</a></li><li><a href="#ciberseguridad" data-i18n="nav.security">Ciberseguridad</a></li><li><a href="#servicios" data-i18n="p6.name">Servicios</a></li><li><a href="#nosotros" data-i18n="nav.about">Nosotros</a></li><li><a href="blog/index.html">Blog</a></li><li><a href="#contacto" data-i18n="nav.contact">Contacto</a></li></ul>
       </div>
     </div>
-    <p class="footer-note">© 2026 Kapptek OPT</p>
+    <p class="footer-note">© 2026 Kapptek OPT · <a href="privacidad.html" data-i18n="ft.privacy">Política de privacidad</a> · <button type="button" class="cookie-link" data-cookie-preferences>Preferencias de cookies</button></p>
   </div>
 </footer>
 
@@ -916,7 +928,7 @@ section { padding: 96px 0; }
     "nav.solutions": "Solutions", "nav.approach": "Approach", "nav.about": "About us", "nav.contact": "Contact", "nav.menu": "Menu",
     "cta.demo.short": "Request a demo", "cta.demo": "Request a demonstration", "cta.solutions": "See solutions", "cta.more": "Request demo", "cta.talk": "Let's talk",
     "hf.tag": "Free", "hf.text": "OPC Enlace diagnoses and fixes your OPC communication.", "hf.link": "Download →",
-    "an.new": "New", "an.text": "OTR Agent: operational virtual agent, 24x7", "an.link": "See solutions →",
+    "ft.privacy": "Privacy policy", "an.new": "New", "an.text": "OTR Agent: operational virtual agent, 24x7", "an.link": "See solutions →",
     "hero.title": "Your plant at its <span class=\"grad\">best operating point.</span>",
     "hero.lead": "Measure, balance, diagnose and control the process in real time. <b>Kapptek</b> optimizes mineral processing plants with AI applied to the process, shift after shift.",
     "co.title": "OTR Agent · Automatic mode", "co.note": "Illustrative example",
@@ -999,16 +1011,18 @@ section { padding: 96px 0; }
     "ct.title": "Let's talk <span class=\"grad\">about your plant.</span>", "ct.lead": "Tell us about your process and we will arrange a live demonstration of the system.",
     "ct.mail": "Email", "ct.phone": "Phone",
     "fm.name": "Name", "fm.company": "Company", "fm.email": "Email", "fm.topic": "Area of interest", "fm.opt.services": "Services", "fm.message": "Message",
-    "fm.send": "Prepare email", "fm.hint": "The button opens your email application with the message ready to send.",
+    "fm.send": "Send message", "fm.hint": "We will reply to your email.", "fm.company.opt": "Company (optional)", "fm.role.opt": "Job title (optional)", "fm.country.opt": "Country (optional)",
+    "fm.ready": "<b>We received your message.</b> We will reply to your email shortly.",
     "ft.tag": "Optimization, AI and machine vision for mineral processing.", "ft.h1": "Solutions", "ft.h2": "Company"
   };
 
   var MESSAGES = {
     es: {
-      missing: "Complete su nombre, su correo electrónico y el mensaje.",
-      opened: "Se abrió su aplicación de correo con el mensaje listo. Si no se abrió, escríbanos a info@kapptek.com.",
-      subject: "Consulta desde kapptek.com",
-      labels: { name: "Nombre", company: "Empresa", email: "Correo", topic: "Área de interés" },
+      missing: "Complete su nombre, su apellido, su correo electrónico y el mensaje.",
+      sending: "Enviando su mensaje…",
+      failed: "No pudimos enviar su mensaje. Intente de nuevo o escríbanos a info@kapptek.com.",
+      rejected: "No pudimos registrar ese correo. Revíselo o escríbanos a info@kapptek.com.",
+      topicLabel: "Área de interés",
       title: "Kapptek | IA aplicada a la optimización de procesos mineros",
       dlMissing: "Complete todos los campos.",
       dlEmail: "Ingrese un correo válido.",
@@ -1018,10 +1032,11 @@ section { padding: 96px 0; }
       dlRejected: "No pudimos registrar ese correo. Use su correo corporativo o escríbanos a info@kapptek.com."
     },
     en: {
-      missing: "Please fill in your name, your email and the message.",
-      opened: "Your email application opened with the message ready. If it did not, write to us at info@kapptek.com.",
-      subject: "Inquiry from kapptek.com",
-      labels: { name: "Name", company: "Company", email: "Email", topic: "Area of interest" },
+      missing: "Please fill in your first name, your last name, your email and the message.",
+      sending: "Sending your message…",
+      failed: "We could not send your message. Try again or write to us at info@kapptek.com.",
+      rejected: "We could not register that email. Check it or write to us at info@kapptek.com.",
+      topicLabel: "Area of interest",
       title: "Kapptek | AI applied to mineral process optimization",
       dlMissing: "Please fill in all the fields.",
       dlEmail: "Enter a valid email address.",
@@ -1110,11 +1125,28 @@ section { padding: 96px 0; }
     });
   });
 
+  // ---------- HubSpot forms: both site forms are registered there ----------
+  var HUBSPOT_PORTAL_ID = "52380381";
+  var HUBSPOT_DOWNLOAD_FORM_ID = "37c2c72f-6740-4b2e-9d52-1929bd4694ea";
+  var HUBSPOT_CONTACT_FORM_ID = "f3a4e6a1-a687-40f8-b8aa-4bed9ff64650";
+  var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  // Sends the contact properties to a HubSpot form. Empty values are left out.
+  function submitToHubSpot(formId, data) {
+    var fields = Object.keys(data).filter(function (key) { return data[key]; }).map(function (key) {
+      return { objectTypeId: "0-1", name: key, value: data[key] };
+    });
+    var context = { pageUri: window.location.href, pageName: document.title };
+    // Present only when the visitor accepted analytics cookies: it links earlier visits to the contact.
+    var visitorToken = (document.cookie.match(/(?:^|;\s*)hubspotutk=([^;]+)/) || [])[1];
+    if (visitorToken) { context.hutk = visitorToken; }
+    var payload = { fields: fields, context: context };
+    var url = "https://api.hsforms.com/submissions/v3/integration/submit/" + HUBSPOT_PORTAL_ID + "/" + formId;
+    return fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+  }
+
   // ---------- OPC Enlace download request: corporate email only ----------
   // The request is registered in a HubSpot form; HubSpot then sends the download link by email.
-  var HUBSPOT_PORTAL_ID = "52380381";
-  var HUBSPOT_FORM_ID = "37c2c72f-6740-4b2e-9d52-1929bd4694ea";
-  var HUBSPOT_SUBMIT_URL = "https://api.hsforms.com/submissions/v3/integration/submit/" + HUBSPOT_PORTAL_ID + "/" + HUBSPOT_FORM_ID;
   var FREE_EMAIL_PROVIDERS = ["gmail", "googlemail", "hotmail", "outlook", "live", "msn", "yahoo", "ymail", "rocketmail", "icloud", "me", "mac", "aol", "proton", "protonmail", "pm", "gmx", "mail", "email", "yandex", "zoho", "hey", "tutanota", "tuta", "fastmail", "inbox", "qq", "163", "126", "terra", "uol", "bol", "vtr", "live"];
   var downloadForm = document.getElementById("download-form");
   var downloadStatus = document.getElementById("download-status");
@@ -1147,19 +1179,13 @@ section { padding: 96px 0; }
     // Hidden field: only automated senders fill it in. Nothing is registered or sent.
     if (trap) { showDownloadStatus("", false); downloadForm.reset(); downloadReady.classList.add("is-on"); return; }
     if (!data.firstname || !data.lastname || !data.jobtitle || !data.company || !data.country || !data.email) { showDownloadStatus(text.dlMissing, true); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) { showDownloadStatus(text.dlEmail, true); return; }
+    if (!EMAIL_PATTERN.test(data.email)) { showDownloadStatus(text.dlEmail, true); return; }
     if (!isCorporateEmail(data.email)) { showDownloadStatus(text.dlFree, true); return; }
 
-    var payload = {
-      fields: Object.keys(data).map(function (key) {
-        return { objectTypeId: "0-1", name: key, value: data[key] };
-      }),
-      context: { pageUri: window.location.href, pageName: document.title }
-    };
     var submitButton = downloadForm.querySelector("button[type=submit]");
     submitButton.disabled = true;
     showDownloadStatus(text.dlSending, false);
-    fetch(HUBSPOT_SUBMIT_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+    submitToHubSpot(HUBSPOT_DOWNLOAD_FORM_ID, data)
       .then(function (response) {
         if (response.ok) {
           showDownloadStatus("", false);
@@ -1174,31 +1200,52 @@ section { padding: 96px 0; }
       .then(function () { submitButton.disabled = false; });
   });
 
-  // ---------- Contact form: builds an email, never claims it was sent ----------
+  // ---------- Contact form: registered in HubSpot, any email address is accepted ----------
   var status = document.getElementById("form-status");
+  var formReady = document.getElementById("form-ready");
+
+  function showFormStatus(message, isError) {
+    status.textContent = message;
+    status.classList.toggle("is-error", Boolean(isError));
+  }
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     var text = MESSAGES[currentLang];
-    var name = form.elements.name.value.trim();
-    var company = form.elements.company.value.trim();
-    var email = form.elements.email.value.trim();
-    var topic = form.elements.topic.value;
     var message = form.elements.message.value.trim();
-    if (!name || !email || !message) {
-      status.textContent = text.missing;
-      status.style.color = "#c2410c";
-      return;
-    }
-    var body = text.labels.name + ": " + name + "\n" +
-      text.labels.company + ": " + company + "\n" +
-      text.labels.email + ": " + email + "\n" +
-      text.labels.topic + ": " + topic + "\n\n" + message;
-    var href = "mailto:info@kapptek.com?subject=" + encodeURIComponent(text.subject + " · " + topic) + "&body=" + encodeURIComponent(body);
-    status.style.color = "";
-    status.textContent = text.opened;
-    window.location.href = href;
+    var data = {
+      firstname: form.elements.firstname.value.trim(),
+      lastname: form.elements.lastname.value.trim(),
+      company: form.elements.company.value.trim(),
+      jobtitle: form.elements.role.value.trim(),
+      country: form.elements.country.value.trim(),
+      email: form.elements.email.value.trim().toLowerCase(),
+      message: text.topicLabel + ": " + form.elements.topic.value + "\n\n" + message
+    };
+    formReady.classList.remove("is-on");
+    // Hidden field: only automated senders fill it in. Nothing is registered.
+    if (form.elements.website.value.trim()) { showFormStatus("", false); form.reset(); formReady.classList.add("is-on"); return; }
+    if (!data.firstname || !data.lastname || !data.email || !message) { showFormStatus(text.missing, true); return; }
+    if (!EMAIL_PATTERN.test(data.email)) { showFormStatus(text.dlEmail, true); return; }
+
+    var sendButton = form.querySelector("button[type=submit]");
+    sendButton.disabled = true;
+    showFormStatus(text.sending, false);
+    submitToHubSpot(HUBSPOT_CONTACT_FORM_ID, data)
+      .then(function (response) {
+        if (response.ok) {
+          showFormStatus("", false);
+          form.reset();
+          formReady.classList.add("is-on");
+          return;
+        }
+        showFormStatus(response.status === 400 ? text.rejected : text.failed, true);
+      })
+      .catch(function () { showFormStatus(text.failed, true); })
+      .then(function () { sendButton.disabled = false; });
   });
 })();
 </script>
+<script src="consent.js" defer></script>
 </body>
 </html>
