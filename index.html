@@ -169,7 +169,7 @@ section { padding: 96px 0; }
 .line-icon svg { width: 22px; height: 22px; flex: none; color: var(--teal); }
 .line-pain { font-size: 19px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.2; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: auto 0 0; padding: 0; }
-.chips li { font-size: 12.5px; font-weight: 500; border-radius: 999px; padding: 4px 11px; background: var(--mist); color: var(--ink); }
+.chips li { display: inline-flex; align-items: center; font-size: 12.5px; line-height: 16px; font-weight: 500; border-radius: 999px; padding: 5px 11px; background: var(--mist); color: var(--ink); }
 
 /* Principles (soft rounded cards) */
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -449,7 +449,7 @@ section { padding: 96px 0; }
 .step { transition: border-color 0.3s ease; }
 .step:hover { border-top-color: var(--seafoam); }
 .chips li { transition: background-color 0.2s ease, color 0.2s ease; }
-.chips li.chip-key, .chips li.chip-key:hover { background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 14px; padding: 6px 14px; }
+.chips li.chip-key, .chips li.chip-key:hover { background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 14px; line-height: 18px; padding: 6px 14px; }
 .line-dark p b { color: #fff; font-weight: 800; }
 .chips li:hover { background: rgba(var(--accent-rgb),0.14); color: var(--teal); }
 .about-photo { transition: filter 0.4s ease; }
@@ -504,6 +504,9 @@ section { padding: 96px 0; }
   .header-cta { display: none; }
   .mobile-cta { display: flex; position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 900; transform: translateY(160%); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: 0 14px 34px rgba(18,27,38,0.35); }
   .mobile-cta.is-on { transform: none; }
+  /* Safari on iOS 26 tints its toolbar with the background-color of fixed elements:
+     keep that color equal to the page and paint the button with a gradient layer. */
+  .mobile-cta, .mobile-cta:hover { background-color: var(--paper); background-image: linear-gradient(var(--orange), var(--orange)); }
   .lang button { min-height: 44px; padding: 0 14px; }
   .menu-toggle { min-height: 44px; }
   .lines, .cards, .about, .contact, .enlace-grid, .secure { grid-template-columns: 1fr; }
