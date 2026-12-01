@@ -92,6 +92,8 @@ p { margin: 0; }
 .announce b { background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 5px 10px; font-size: 10.5px; line-height: 11px; }
 .announce i { font-style: normal; color: var(--ink); }
 .hero h1 { font-size: clamp(44px, 6.6vw, 92px); font-weight: 900; letter-spacing: -0.045em; line-height: 0.96; margin: 30px 0 0; text-shadow: 0 16px 38px rgba(0,0,0,0.32); }
+/* Scale the headline on narrow screens so it always stays on two lines, in both languages. */
+.hero h1 { font-size: min(clamp(44px, 6.6vw, 92px), calc((100vw - 48px) / 8.1)); white-space: nowrap; }
 .hero-lead { font-size: clamp(17px, 1.6vw, 20px); color: rgba(255,255,255,0.86); max-width: 30em; margin: 26px 0 0; text-shadow: 0 2px 18px rgba(0,0,0,0.42); }
 .hero-lead b { color: #fff; font-weight: 700; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin: 34px 0 40px; }
@@ -1017,7 +1019,7 @@ section { padding: 96px 0; }
     "nav.solutions": "Solutions", "nav.eco": "Ecosystem", "nav.about": "About us", "nav.contact": "Contact", "nav.menu": "Menu",
     "cta.demo.short": "Request a demo", "cta.demo": "Request a demo", "cta.solutions": "See solutions", "cta.more": "Request a demo", "cta.talk": "Let's talk",
     "ft.privacy": "Privacy policy", "an.new": "Free", "an.text": "OPC Enlace: diagnostics for your OPC communication", "an.link": "Download →",
-    "hero.title": "A new way<br><span class=\"grad\">to operate.</span>",
+    "hero.title": "A new way<br><span class=\"grad\">to run your plant.</span>",
     "hero.lead": "<b>Kapptek</b> optimizes mineral processing plants with AI applied to the process. Our ecosystem performs the functions of an experienced operator: it perceives, understands, decides, acts and explains, and it also learns from the operation.",
     "co.title": "OTR Agent · Automatic mode", "co.note": "Illustrative example",
     "co.k1": "Perceive", "co.t1": "OTR Agent reads the process and detects a deviation.",
