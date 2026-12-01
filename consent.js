@@ -45,7 +45,7 @@
     ".consent-text i{font-style:normal}.consent-text a{color:#2f5d7c;font-weight:600}" +
     ".consent-actions{display:flex;gap:10px;flex-wrap:wrap}" +
     ".consent-actions button{font:inherit;font-size:14px;font-weight:600;border-radius:999px;padding:10px 20px;cursor:pointer;border:1.5px solid transparent}" +
-    ".consent-accept{background:#f4a259;color:#1f2a37}.consent-accept:hover{background:#ee8f3c}" +
+    ".consent-accept{background:#ff7a59;color:#ffffff}.consent-accept:hover{background:#f2643f}" +
     ".consent-reject{background:#fff;color:#1f2a37;border-color:#cbd5e1!important}.consent-reject:hover{border-color:#94a3b8!important}" +
     ".cookie-link{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}" +
     "@media (max-width:520px){.consent-actions{width:100%}.consent-actions button{flex:1}}";

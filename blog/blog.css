@@ -7,10 +7,11 @@
   --dark-deep: #2a3b4d;
   --teal: #2f5d7c;
   --seafoam: #a9c1d4;
-  --orange: #f4a259;
-  --cta-hover: #ee8f3c;
-  --cta-ink: #1f2a37;
-  --cta-rgb: 244, 162, 89;
+  --orange: #ff7a59;
+  --cta-hover: #f2643f;
+  --cta-ink: #ffffff;
+  --cta-rgb: 255, 122, 89;
+  --accent: #ff7a59;
   --accent-rgb: 120, 156, 186;
   --dark-rgb: 51, 71, 91;
   --paper: #ffffff;
