@@ -8,10 +8,10 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/inter-latin.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: swap; src: url("fonts/jetbrains-mono-latin.woff2") format("woff2"); }
 /* Layout idea: white, centered landing with very heavy headlines, pill badges and soft
    rounded cards; the product range sits in square, dark "business line" blocks with a
    cut corner and an action button, closing on a dark rounded contact block. */
@@ -40,7 +40,7 @@
   --font-body: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
   --wrap: 1200px;
-  --card-radius: 28px;
+  --card-radius: 20px;
   --shadow: 0 18px 44px -22px rgba(var(--dark-rgb), 0.28), 0 2px 6px rgba(var(--dark-rgb), 0.05);
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -52,7 +52,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 p { margin: 0; }
 :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
-.grad { background: linear-gradient(90deg, var(--teal-bright), var(--seafoam)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.grad { color: #626e7d; }
 
 /* Header */
 .site-header { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
@@ -77,41 +77,39 @@ p { margin: 0; }
 .menu-toggle { display: none; font: inherit; font-size: 13px; font-weight: 600; background: var(--mist); color: var(--ink); border: 0; border-radius: 999px; padding: 9px 14px; cursor: pointer; }
 
 /* Hero */
-.hero { position: relative; overflow: hidden; padding: 84px 0 56px; text-align: center; color: #fff; background: var(--navy); }
+.hero { position: relative; overflow: hidden; padding: 72px 0 40px; color: #fff; background: var(--navy); display: flex; min-height: min(860px, calc(100vh - 68px)); min-height: min(860px, calc(100dvh - 68px)); }
 .hero::before { content: ""; position: absolute; inset: -4%; background: url("img/hero.jpg") 82% center / cover no-repeat; transform-origin: 70% 55%; }
-.hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 62% 46% at 50% 34%, rgba(14,18,24,0.66), rgba(14,18,24,0.2) 78%), linear-gradient(180deg, rgba(14,18,24,0.3) 0%, rgba(14,18,24,0.05) 30%, rgba(14,18,24,0.72) 100%); }
-.hero > .wrap { position: relative; z-index: 2; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,18,24,0.86) 0%, rgba(14,18,24,0.62) 42%, rgba(14,18,24,0.12) 74%, rgba(14,18,24,0) 100%), linear-gradient(180deg, rgba(14,18,24,0.2) 0%, rgba(14,18,24,0) 40%, rgba(14,18,24,0.78) 100%); }
+.hero > .wrap { position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; align-items: flex-start; }
 .hero-alt { position: absolute; inset: -4%; background: url("img/hero-2.jpg") 12% center / cover no-repeat; opacity: 0; transform-origin: 25% 45%; }
-.hero .grad { background-image: linear-gradient(90deg, var(--accent-hi-a), var(--accent-hi-b), var(--accent-pale), var(--accent-hi-a)); -webkit-background-clip: text; background-clip: text; }
+.hero .grad { color: var(--orange); }
 .hero .pill-light { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.55); box-shadow: none; }
 .hero .pill-light:hover { background: rgba(255,255,255,0.2); border-color: #fff; }
 .announce { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px 6px 6px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate); text-decoration: none; box-shadow: 0 1px 4px rgba(var(--dark-rgb),0.08); }
 .announce b { background: var(--orange); color: var(--cta-ink); border-radius: 999px; padding: 5px 10px; font-size: 10.5px; line-height: 11px; }
 .announce i { font-style: normal; color: var(--ink); }
-.hero h1 { font-size: clamp(42px, 7.4vw, 88px); font-weight: 900; letter-spacing: -0.045em; line-height: 0.98; margin: 34px auto 0; max-width: 12.5em; }
-.hero-lead { font-size: clamp(18px, 2vw, 21px); color: rgba(255,255,255,0.88); max-width: 33em; margin: 30px auto 0; }
+.hero h1 { font-size: clamp(44px, 6.6vw, 92px); font-weight: 900; letter-spacing: -0.045em; line-height: 0.96; margin: 30px 0 0; text-shadow: 0 16px 38px rgba(0,0,0,0.32); }
+.hero-lead { font-size: clamp(17px, 1.6vw, 20px); color: rgba(255,255,255,0.86); max-width: 30em; margin: 26px 0 0; text-shadow: 0 2px 18px rgba(0,0,0,0.42); }
 .hero-lead b { color: #fff; font-weight: 700; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 36px; }
-.hero-free { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.9); text-decoration: none; }
-.hero-free b { background: rgba(255,255,255,0.16); color: #fff; border-radius: 999px; padding: 6px 11px; font-size: 10.5px; line-height: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-.hero-free i { font-style: normal; font-weight: 700; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
-.hero-free:hover i { color: var(--orange); }
-.console { text-align: left; max-width: 860px; margin: 64px auto 0; background: rgba(var(--dark-rgb),0.86); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.16); color: #fff; border-radius: 24px; padding: 0 0 22px; box-shadow: 0 40px 80px -40px rgba(0,0,0,0.7); overflow: hidden; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin: 34px 0 40px; }
+.hero-strip { list-style: none; margin: auto 0 0; padding: 22px 0 0; width: 100%; display: flex; flex-wrap: wrap; gap: 14px 0; border-top: 1px solid rgba(255,255,255,0.18); }
+.hero-actions + .hero-strip { margin-top: auto; }
+.hero-strip li { display: flex; flex-direction: column; gap: 3px; padding: 0 32px; border-left: 1px solid rgba(255,255,255,0.18); font-size: 14px; color: rgba(255,255,255,0.72); }
+.hero-strip li:first-child { padding-left: 0; border-left: 0; }
+.hero-strip b { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+.hero-spacer { flex: 1; min-height: 48px; }
+.console { text-align: left; min-width: 0; background: rgba(var(--dark-rgb),0.86); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.16); color: #fff; border-radius: 20px; padding: 0 0 22px; box-shadow: 0 40px 80px -40px rgba(0,0,0,0.7); overflow: hidden; }
 .console-bar { display: flex; align-items: center; gap: 10px; padding: 14px 22px; border-bottom: 1px solid rgba(255,255,255,0.12); font-family: var(--font-mono); font-size: 12.5px; color: rgba(255,255,255,0.75); }
 .console-bar .live { width: 9px; height: 9px; border-radius: 50%; background: var(--seafoam); box-shadow: 0 0 0 4px rgba(var(--accent-rgb),0.25); }
 .console-bar span:last-child { margin-left: auto; }
 .console-rows { display: grid; gap: 0; padding: 8px 10px 0; }
-.console-row { display: grid; grid-template-columns: 112px 1fr; gap: 16px; align-items: baseline; padding: 13px 12px; border-radius: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 15.5px; }
+.console-row { display: grid; grid-template-columns: 112px 1fr; gap: 16px; align-items: baseline; padding: 13px 12px; border-radius: 10px; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 15.5px; }
 .console-row em { font-style: normal; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--seafoam); }
 .console-progress { margin: 18px 22px 0; }
 .console-progress div:first-child { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; color: rgba(255,255,255,0.7); margin-bottom: 8px; }
 .bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
 .bar span { display: block; height: 100%; width: 100%; border-radius: 999px; background-image: linear-gradient(90deg, var(--teal-bright), var(--seafoam), var(--accent-pale), var(--seafoam), var(--teal-bright)); }
 
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
-.stat { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(6px); border-radius: 22px; padding: 26px 22px; text-align: center; min-width: 0; }
-.stat-num { font-size: clamp(24px, 2.6vw, 32px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 8px; }
-.stat-label { font-size: 15px; color: rgba(255,255,255,0.86); }
 
 /* Section headings */
 section { padding: 96px 0; }
@@ -138,14 +136,28 @@ section { padding: 96px 0; }
 .lines-wrap { background: var(--mist); }
 .head-left { margin-bottom: 36px; display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
 .head-left p { color: var(--slate); font-size: 18px; max-width: 30em; }
+.head-stack { display: block; }
+.head-stack p { margin-top: 14px; max-width: 38em; }
 .lines { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.line { display: grid; grid-template-columns: 0.92fr 1.08fr; background: var(--paper); min-width: 0; scroll-margin-top: 96px; }
-.line-dark { background: var(--navy); color: #fff; padding: 30px 26px 28px; clip-path: polygon(34px 0, 100% 0, 100% 100%, 0 100%, 0 34px); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.line { display: grid; grid-template-columns: 1fr 1fr; background: var(--paper); min-width: 0; scroll-margin-top: 96px; }
+.line-dark { background: var(--navy); color: #fff; padding: 30px 24px 28px; clip-path: polygon(34px 0, 100% 0, 100% 100%, 0 100%, 0 34px); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .line.core .line-dark { background: var(--dark-deep); }
+@media (max-width: 1180px) { .lines { grid-template-columns: 1fr; } }
+@media (min-width: 1001px) {
+  .line-wide { grid-column: 1 / -1; grid-template-columns: 1fr 2fr; }
+  .line-wide .line-media { flex-direction: row; }
+  .line-wide .line-photo { width: 50%; height: 100%; aspect-ratio: auto; min-height: 300px; }
+  .line-wide .line-info { justify-content: center; padding: 30px 32px; }
+  .line.core.line-wide .line-dark { padding: 40px 34px 36px; gap: 16px; }
+  .line.core.line-wide .line-dark h3 { font-size: 40px; }
+  .line.core.line-wide .line-dark p { font-size: 17.5px; line-height: 1.55; }
+  .line.core.line-wide .line-pain { font-size: 24px; }
+  .line.core.line-wide .line-photo { min-height: 380px; }
+}
 .line-step { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--seafoam); }
 .line-dark h3 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
 .line-dark p { font-size: 15.5px; color: rgba(255,255,255,0.84); }
-.sq-btn { align-self: flex-start; margin-top: auto; display: inline-block; background: var(--orange); color: var(--cta-ink); text-decoration: none; text-transform: uppercase; letter-spacing: 0.12em; font-size: 12.5px; font-weight: 700; padding: 13px 18px; border: 0; cursor: pointer; font-family: inherit; }
+.sq-btn { align-self: flex-start; margin-top: auto; display: inline-block; background: var(--orange); color: var(--cta-ink); text-decoration: none; text-transform: uppercase; letter-spacing: 0.08em; font-size: 11.5px; font-weight: 700; padding: 13px 15px; border: 0; cursor: pointer; font-family: inherit; white-space: nowrap; }
 .sq-btn:hover { background: var(--cta-hover); }
 .line-media { display: flex; flex-direction: column; min-width: 0; }
 .line-photo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
@@ -159,7 +171,7 @@ section { padding: 96px 0; }
 /* Principles (soft rounded cards) */
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--card-radius); padding: 36px; box-shadow: var(--shadow); display: grid; grid-template-columns: 52px 1fr; gap: 18px; min-width: 0; }
-.card-icon { width: 52px; height: 52px; border-radius: 16px; background: rgba(var(--accent-rgb),0.1); color: var(--teal); display: flex; align-items: center; justify-content: center; }
+.card-icon { width: 52px; height: 52px; border-radius: 20px; background: rgba(var(--accent-rgb),0.1); color: var(--teal); display: flex; align-items: center; justify-content: center; }
 .card-icon svg { width: 26px; height: 26px; }
 .card:nth-child(even) .card-icon { background: rgba(var(--cta-rgb),0.1); color: var(--orange-ink); }
 .card h3 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 8px; }
@@ -172,9 +184,6 @@ section { padding: 96px 0; }
 .step h3 { font-size: 21px; font-weight: 800; margin: 10px 0 6px; }
 .step p { color: var(--slate); font-size: 16.5px; }
 
-/* Photo band */
-.band { padding: 0; min-height: 380px; display: flex; align-items: flex-end; color: #fff; background: linear-gradient(180deg, rgba(var(--dark-rgb),0.1) 0%, rgba(var(--dark-rgb),0.82) 100%), url("img/band.jpg") center / cover no-repeat var(--navy); }
-.band p { font-size: clamp(26px, 3.6vw, 44px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.08; max-width: 16em; padding: 150px 0 44px; text-wrap: balance; }
 .about-photo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 24px; clip-path: polygon(34px 0, 100% 0, 100% 100%, 0 100%, 0 34px); }
 /* About + offices (dark bar list) */
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
@@ -194,19 +203,19 @@ section { padding: 96px 0; }
 
 /* Contact (dark rounded block) */
 .contact-section { padding: 24px 0 96px; }
-.contact { background: var(--navy); color: #fff; border-radius: 48px; padding: 72px 64px; display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 56px; align-items: start; }
+.contact { background: var(--navy); color: #fff; border-radius: 36px; padding: 72px 64px; display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 56px; align-items: start; }
 .contact > * { min-width: 0; }
 .contact h2 { font-size: clamp(32px, 4.6vw, 54px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.02; }
-.contact h2 .grad { background: linear-gradient(90deg, var(--accent-hi-a), var(--accent-hi-b)); -webkit-background-clip: text; background-clip: text; }
+.contact h2 .grad { color: #c5d6e4; }
 .contact-lead { margin-top: 18px; font-size: 19px; color: rgba(255,255,255,0.8); }
 .contact-lines { display: grid; gap: 16px; margin-top: 32px; }
 .contact-lines small { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--seafoam); }
 .contact-lines a { font-size: 21px; font-weight: 700; text-decoration-color: rgba(255,255,255,0.35); text-underline-offset: 4px; }
-.form { background: var(--paper); color: var(--ink); border-radius: 28px; padding: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form { background: var(--paper); color: var(--ink); border-radius: 20px; padding: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .field.full { grid-column: 1 / -1; }
 .field label { font-size: 13.5px; font-weight: 700; }
-.field input, .field select, .field textarea { font: inherit; font-size: 16px; color: var(--ink); background: var(--mist); border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px 14px; width: 100%; }
+.field input, .field select, .field textarea { font: inherit; font-size: 16px; color: var(--ink); background: var(--mist); border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 14px; width: 100%; }
 .field textarea { min-height: 110px; resize: vertical; }
 .form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 .form-status { font-size: 14px; color: var(--slate); flex: 1 1 220px; }
@@ -215,6 +224,7 @@ section { padding: 96px 0; }
 .form-ready { grid-column: 1 / -1; margin-top: 0; }
 
 /* Footer */
+.mobile-cta { display: none; }
 .site-footer { border-top: 1px solid var(--line); padding: 44px 0 36px; font-size: 14.5px; color: var(--slate); }
 .site-footer .brand { color: var(--ink); }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
@@ -224,16 +234,121 @@ section { padding: 96px 0; }
 .footer-grid a:hover { color: var(--ink); text-decoration: underline; }
 .footer-note { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); }
 
+/* ---------- Services ---------- */
+.services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.services-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; }
+.services-copy { min-width: 0; }
+.services-copy h2 { font-size: clamp(30px, 4.2vw, 48px); font-weight: 900; letter-spacing: -0.035em; line-height: 1.05; }
+.services-lead { margin-top: 18px; font-size: 18.5px; color: var(--slate); max-width: 30em; }
+.services-list { margin: 30px 0 34px; border-top: 1px solid var(--line); }
+.services-list div { display: grid; grid-template-columns: 170px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.services-list dt { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+.services-list dd { margin: 0; font-size: 16.5px; color: var(--slate); }
+@media (max-width: 1000px) { .services-grid { grid-template-columns: 1fr; gap: 36px; } }
+@media (max-width: 640px) { .services-list div { grid-template-columns: 1fr; gap: 4px; } }
+/* ---------- OTR Agent section ---------- */
+.agent-top { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 56px; align-items: center; margin-bottom: 40px; }
+.agent-copy { min-width: 0; }
+.agent-name { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; }
+.agent-copy h2 { font-size: clamp(32px, 4.4vw, 54px); font-weight: 900; letter-spacing: -0.035em; line-height: 1.02; }
+.agent-lead { margin: 20px 0 30px; font-size: 18.5px; color: var(--slate); max-width: 30em; }
+.agent .cards { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.agent .card { grid-template-columns: 1fr; gap: 14px; padding: 26px 24px; align-content: start; }
+.agent .card h3 { font-size: 19px; }
+.agent .card p { font-size: 15.5px; }
+@media (max-width: 1100px) { .agent .cards { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 1000px) { .agent-top { grid-template-columns: 1fr; gap: 36px; } }
+@media (max-width: 640px) { .agent .cards { grid-template-columns: 1fr; } }
+/* ---------- Pulso: folded detail ---------- */
+.tune-more { margin-top: 36px; border: 1px solid rgba(255,255,255,0.22); border-radius: 20px; padding: 0 24px; }
+.tune-more summary { cursor: pointer; padding: 20px 0; font-size: 16.5px; font-weight: 700; }
+.tune-more summary:focus-visible { outline: 2px solid var(--seafoam); outline-offset: 4px; border-radius: 10px; }
+.tune-more[open] { padding-bottom: 24px; }
+.steps-title { margin-top: 72px; font-size: 28px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; }
+.steps-title + .steps { margin-top: 24px; }
+/* ---------- Ecosystem diagram ---------- */
+.eco-panel { position: relative; overflow: hidden; background: var(--dark-deep); color: #fff; border-radius: 36px; padding: 72px 44px 60px; }
+.eco-panel::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 46% 62%, rgba(var(--accent-rgb),0.34), transparent 42%), radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1.5px) 0 0 / 22px 22px; }
+.eco-panel > * { position: relative; }
+.eco-panel .tag { background: rgba(255,255,255,0.14); color: #fff; }
+.eco-panel h2 .grad { color: var(--seafoam); }
+.eco-panel .head-center p { color: rgba(255,255,255,0.84); }
+.eco-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; max-width: 560px; margin: 0 auto; }
+.eco-zone { display: none; }
+.eco-node { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.17); border-radius: 20px; padding: 20px; min-width: 0; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease; }
+.eco-node:hover { transform: translateY(-3px); border-color: rgba(169,193,212,0.7); background: rgba(255,255,255,0.09); }
+.eco-head { display: flex; align-items: center; gap: 12px; }
+.eco-icon { flex: none; width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; background: rgba(169,193,212,0.16); color: var(--seafoam); }
+.eco-icon svg { width: 22px; height: 22px; }
+.eco-node h3 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.15; }
+.eco-role { margin-top: 2px; font-size: 13px; font-weight: 700; color: var(--seafoam); }
+.eco-node p { margin: 14px 0 0; font-size: 14px; line-height: 1.45; color: rgba(255,255,255,0.74); }
+.eco-core { grid-column: 1 / -1; text-align: center; padding: 34px 26px 32px; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(180deg, rgba(169,193,212,0.26), rgba(169,193,212,0.08)); border-color: rgba(169,193,212,0.6); box-shadow: 0 0 0 7px rgba(169,193,212,0.07), 0 36px 80px -28px rgba(0,0,0,0.75); }
+.eco-core:hover { background: linear-gradient(180deg, rgba(169,193,212,0.3), rgba(169,193,212,0.1)); }
+.eco-ring { width: 84px; height: 84px; }
+.eco-ring circle { fill: none; stroke-width: 7; }
+.eco-ring .ring-base { stroke: rgba(255,255,255,0.24); }
+.eco-ring .ring-arc { stroke: var(--orange); stroke-linecap: round; stroke-dasharray: 62 177; transform-origin: 50% 50%; }
+.eco-ring .ring-dot { fill: #fff; stroke: none; }
+.eco-core h3 { margin-top: 16px; font-size: 34px; letter-spacing: -0.03em; }
+.eco-core .eco-role { margin-top: 6px; font-size: 15.5px; }
+.eco-core p { margin-top: 14px; max-width: 30ch; font-size: 15.5px; color: rgba(255,255,255,0.86); }
+.eco-pki { margin-top: 20px; display: inline-block; white-space: nowrap; background: var(--orange); color: var(--cta-ink); font-size: 13px; font-weight: 800; padding: 9px 16px; border-radius: 999px; }
+.eco-external { border-style: dashed; background: transparent; }
+.eco-nexus, .eco-dcs, .eco-pulso, .eco-link-wide { grid-column: 1 / -1; }
+.eco-link { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.72); }
+.eco-link i { position: relative; display: block; flex: none; width: 2px; height: 30px; background: rgba(255,255,255,0.3); }
+.eco-link i::after { content: ""; position: absolute; left: 50%; bottom: -2px; transform: translateX(-50%); border-top: 9px solid var(--seafoam); border-left: 6px solid transparent; border-right: 6px solid transparent; }
+.eco-link i.rev::after { bottom: auto; top: -2px; border-top: 0; border-bottom: 9px solid var(--seafoam); }
+.eco-link i::before { content: ""; position: absolute; left: 50%; top: 0; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px 2px rgba(169,193,212,0.9); opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .eco-link i::before { animation: eco-run-y 2.6s linear infinite; }
+  .eco-link i.rev::before { animation-direction: reverse; }
+  .eco-ring .ring-arc { animation: eco-spin 9s linear infinite; }
+}
+@keyframes eco-run-y { 0% { top: 0; opacity: 0; } 15%, 80% { opacity: 1; } 100% { top: calc(100% - 6px); opacity: 0; } }
+@keyframes eco-run-x { 0% { left: 0; opacity: 0; } 15%, 80% { opacity: 1; } 100% { left: calc(100% - 6px); opacity: 0; } }
+@keyframes eco-spin { to { transform: rotate(360deg); } }
+@media (min-width: 1001px) {
+  .eco-grid { max-width: none; grid-template-columns: 1fr 88px 1.3fr 88px 0.8fr 32px 0.8fr; grid-template-rows: auto auto 56px auto; gap: 0; }
+  .eco-zone { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--seafoam); }
+  .eco-zone::after { content: ""; flex: 1; height: 1px; background: rgba(169,193,212,0.3); }
+  .eco-zone-a { grid-area: 1 / 1; } .eco-zone-b { grid-area: 1 / 3; } .eco-zone-c { grid-area: 1 / 5 / 2 / 8; }
+  .eco-serie { grid-area: 2 / 1; align-self: center; } .eco-amina { grid-area: 4 / 1; align-self: center; }
+  .eco-nexus .eco-head, .eco-dcs .eco-head { flex-direction: column; align-items: flex-start; }
+  .eco-core { padding-left: 18px; padding-right: 18px; }
+  .eco-pki { font-size: 12.5px; padding: 8px 13px; }
+  .eco-link-a { grid-area: 2 / 2; } .eco-link-b { grid-area: 4 / 2; }
+  .eco-core { grid-area: 2 / 3 / 5 / 4; }
+  .eco-link-c { grid-area: 2 / 4; }
+  .eco-nexus { grid-area: 2 / 5; } .eco-link-d { grid-area: 2 / 6; } .eco-dcs { grid-area: 2 / 7; }
+  .eco-link-e { grid-area: 3 / 7; }
+  .eco-pulso { grid-area: 4 / 5 / 5 / 8; }
+  .eco-link { flex-direction: column; align-items: stretch; gap: 9px; min-height: 0; padding: 0 6px; text-align: center; }
+  .eco-link i { width: auto; height: 2px; }
+  .eco-link i::after { left: auto; right: -2px; bottom: auto; top: 50%; transform: translateY(-50%); border: 0; border-left: 9px solid var(--seafoam); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+  .eco-link i.rev::after { right: auto; left: -2px; top: 50%; border: 0; border-right: 9px solid var(--seafoam); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+  .eco-link i::before { left: 0; top: 50%; margin: -3px 0 0; animation-name: eco-run-x; }
+  .eco-link-d { gap: 18px; }
+  .eco-link-e { flex-direction: row; align-items: stretch; justify-content: center; gap: 10px; padding: 4px 0; }
+  .eco-link-e i { width: 2px; height: auto; }
+  .eco-link-e i.rev::after { left: 50%; top: -2px; transform: translateX(-50%); border: 0; border-bottom: 9px solid var(--seafoam); border-left: 6px solid transparent; border-right: 6px solid transparent; }
+  .eco-link-e i::before { left: 50%; top: 0; margin: 0 0 0 -3px; animation-name: eco-run-y; }
+  .eco-link-e span { align-self: center; }
+}
+@media (max-width: 1000px) { .eco-panel { padding: 48px 28px; border-radius: 36px; } }
+@media (max-width: 640px) { .eco-panel { padding: 36px 16px; border-radius: 20px; } .eco-node { padding: 16px; } .eco-icon { width: 36px; height: 36px; border-radius: 10px; } .eco-node h3 { font-size: 17px; } .eco-core h3 { font-size: 30px; } .eco-serie .eco-head, .eco-amina .eco-head { flex-direction: column; align-items: flex-start; } }
+
 /* ---------- Pulso auto-tuning section ---------- */
 .tune { background: var(--navy); color: #fff; }
 .tune .tag { background: rgba(255,255,255,0.14); color: #fff; }
 .tune .head-center p { color: rgba(255,255,255,0.84); }
-.tune h2 .grad { color: var(--orange); }
+.tune h2 .grad { color: var(--seafoam); }
 .tune-caps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .tune-caps .tune-step h3 { font-size: 22px; }
 .tune-caps .chips { margin-top: auto; padding-top: 10px; }
 .tune-h3 { font-size: clamp(26px, 3.4vw, 38px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.08; text-align: center; margin: 72px auto 0; }
-.tune-h3 .grad { color: var(--orange); }
+.tune-h3 .grad { color: var(--seafoam); }
 .tune-h3-lead { text-align: center; font-size: 18px; color: rgba(255,255,255,0.84); max-width: 44em; margin: 14px auto 36px; }
 .tune-panel p + p { margin-top: 8px; }
 .tune-panel.is-key { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.5); border-left: 4px solid #fff; }
@@ -280,18 +395,18 @@ section { padding: 96px 0; }
 .dl-form .form-status.is-error { color: #b42318; font-weight: 600; }
 .dl-note { grid-column: 1 / -1; font-size: 13px; color: var(--slate); }
 .dl-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.dl-ready { display: none; margin-top: 18px; padding: 18px; border-radius: 16px; background: var(--mist); border: 1px solid var(--line); }
+.dl-ready { display: none; margin-top: 18px; padding: 18px; border-radius: 20px; background: var(--mist); border: 1px solid var(--line); }
 .dl-ready.is-on { display: block; }
 .dl-ready p { font-size: 15px; }
 
 /* ---------- Cybersecurity ---------- */
 .secure-section { padding-top: 0; }
-.secure { background: var(--dark-deep); color: #fff; border-radius: 48px; padding: 72px 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; position: relative; overflow: hidden; }
+.secure { background: var(--dark-deep); color: #fff; border-radius: 36px; padding: 72px 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; position: relative; overflow: hidden; }
 .secure > * { min-width: 0; position: relative; }
 .secure::before { content: ""; position: absolute; width: 460px; height: 460px; left: -170px; bottom: -220px; border-radius: 50%; border: 60px solid rgba(255,255,255,0.045); pointer-events: none; }
 .secure .tag { background: rgba(255,255,255,0.14); color: #fff; }
 .secure h2 { font-size: clamp(30px, 4.2vw, 48px); font-weight: 900; letter-spacing: -0.035em; line-height: 1.05; }
-.secure h2 .grad { color: var(--orange); }
+.secure h2 .grad { color: var(--seafoam); }
 .secure-lead { margin-top: 18px; font-size: 18.5px; color: rgba(255,255,255,0.84); }
 .secure-shield { width: 64px; height: 64px; margin-top: 30px; color: var(--seafoam); }
 .secure-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 14px; align-self: center; }
@@ -341,26 +456,27 @@ section { padding: 96px 0; }
 .field input, .field select, .field textarea { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--teal-bright); box-shadow: 0 0 0 4px rgba(var(--accent-rgb),0.18); }
 
-@media (hover: hover) and (min-width: 1001px) { .band { background-attachment: scroll, fixed; } }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero::before { animation: hero-drift 26s ease-in-out infinite alternate; }
   .hero-alt { animation: hero-swap 16s ease-in-out infinite, hero-drift-alt 16s ease-in-out infinite alternate; }
-  .hero .grad { background-size: 220% 100%; animation: grad-slide 7s ease-in-out infinite alternate; }
-  .console-bar .live { animation: live-pulse 1.8s ease-out infinite; }
-  .console-row { animation: row-active 7.5s ease-in-out infinite; }
-  .console-row:nth-child(2) { animation-delay: 2.5s; }
-  .console-row:nth-child(3) { animation-delay: 5s; }
-  .bar span { background-size: 200% 100%; animation: bar-flow 2.8s linear infinite; }
+  .console.is-live .console-bar .live { animation: live-pulse 1.8s ease-out infinite; }
+  .console.is-live .console-row { animation: row-active 10s ease-in-out infinite; }
+  .console.is-live .console-row:nth-child(2) { animation-delay: 2.5s; }
+  .console.is-live .console-row:nth-child(3) { animation-delay: 5s; }
+  .console.is-live .console-row:nth-child(4) { animation-delay: 7.5s; }
+  .hero .announce, .hero h1, .hero-lead, .hero-actions, .hero-strip { animation: hero-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  .hero h1 { animation-delay: 0.12s; } .hero-lead { animation-delay: 0.26s; } .hero-actions { animation-delay: 0.4s; } .hero-strip { animation-delay: 0.56s; }
+  .console.is-live .bar span { background-size: 200% 100%; animation: bar-flow 2.8s linear infinite; }
   .announce b { animation: live-pulse-orange 2.2s ease-out infinite; }
   .contact::before { animation: glow-float 12s ease-in-out infinite alternate; }
   .js-reveal .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .js-reveal .reveal.is-in { opacity: 1; transform: none; }
 }
+@keyframes hero-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @keyframes hero-drift { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.08) translate3d(-1%, 1%, 0); } }
 @keyframes hero-swap { 0%, 43% { opacity: 0; } 50%, 93% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes hero-drift-alt { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.08) translate3d(1%, -1%, 0); } }
-@keyframes grad-slide { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
 @keyframes live-pulse { 0% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb),0.6); } 100% { box-shadow: 0 0 0 10px rgba(var(--accent-rgb),0); } }
 @keyframes live-pulse-orange { 0% { box-shadow: 0 0 0 0 rgba(var(--cta-rgb),0.55); } 100% { box-shadow: 0 0 0 9px rgba(var(--cta-rgb),0); } }
 @keyframes row-active { 0%, 30% { background: rgba(var(--accent-rgb),0.14); box-shadow: inset 3px 0 0 var(--seafoam); } 36%, 100% { background: transparent; box-shadow: inset 3px 0 0 transparent; } }
@@ -368,17 +484,13 @@ section { padding: 96px 0; }
 @keyframes glow-float { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-90px, 70px, 0); } }
 
 /* ---------- Sober treatment: neutral palette, no colour gradients ---------- */
-.grad, .hero .grad, .contact h2 .grad { background: none; -webkit-background-clip: border-box; background-clip: border-box; animation: none; color: #8792a2; }
-.hero .grad { color: var(--orange); }
-.contact h2 .grad { color: #c5d6e4; }
 .step-num.grad { color: var(--ink); }
 .sq-btn { background: #ffffff; color: var(--navy); }
 .sq-btn:hover { background: #e7e9ec; }
-.announce b { animation: none; background: var(--teal); color: #ffffff; }
+.announce b { animation: none; }
 .console-bar .live { background: #5fd08f; }
 .card:nth-child(even) .card-icon { background: rgba(var(--accent-rgb), 0.16); color: var(--teal); }
 .card-icon { background: rgba(var(--accent-rgb), 0.16); }
-.band { background-image: linear-gradient(180deg, rgba(var(--dark-rgb),0) 0%, rgba(var(--dark-rgb),0.1) 40%, rgba(var(--dark-rgb),0.78) 100%), url("img/band.jpg"); }
 
 @media (max-width: 1000px) {
   .nav { display: none; position: absolute; top: 68px; left: 0; right: 0; background: var(--paper); flex-direction: column; gap: 0; padding: 6px 24px 14px; border-bottom: 1px solid var(--line); margin: 0; }
@@ -387,10 +499,15 @@ section { padding: 96px 0; }
   .header-tools { margin-left: auto; }
   .menu-toggle { display: inline-block; }
   .header-cta { display: none; }
+  .mobile-cta { display: flex; position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 900; transform: translateY(160%); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: 0 14px 34px rgba(18,27,38,0.35); }
+  .mobile-cta.is-on { transform: none; }
+  .lang button { min-height: 44px; padding: 0 14px; }
+  .menu-toggle { min-height: 44px; }
   .lines, .cards, .about, .contact, .enlace-grid, .secure { grid-template-columns: 1fr; }
   .secure { padding: 48px 32px; border-radius: 36px; }
   .contact { padding: 48px 32px; border-radius: 36px; }
-  .stats { grid-template-columns: 1fr; }
+  .hero { min-height: 0; padding: 56px 0 36px; }
+  .hero-strip { margin-top: 44px; }
   .steps { grid-template-columns: 1fr; gap: 28px; }
   .tune-steps { grid-template-columns: 1fr 1fr; }
   .tune-benefits { grid-template-columns: 1fr 1fr; }
@@ -404,7 +521,7 @@ section { padding: 96px 0; }
   body { font-size: 16px; }
   .compare { grid-template-columns: 1fr; }
   .enlace-list, .dl-form, .secure-list { grid-template-columns: 1fr; }
-  .secure { padding: 36px 20px; border-radius: 28px; }
+  .secure { padding: 36px 20px; border-radius: 20px; }
   .tune-steps { grid-template-columns: 1fr; }
   .tune-benefits { grid-template-columns: 1fr; }
   .tune-benefits li + li { border-left: 0; border-top: 1px solid rgba(255,255,255,0.22); }
@@ -414,9 +531,16 @@ section { padding: 96px 0; }
   .console-row { grid-template-columns: 1fr; gap: 2px; }
   .place { grid-template-columns: 1fr; gap: 4px; }
   .form { grid-template-columns: 1fr; padding: 20px; }
-  .contact { padding: 36px 20px; border-radius: 28px; }
+  .contact { padding: 36px 20px; border-radius: 20px; }
   .footer-grid { grid-template-columns: 1fr; }
   .announce i { display: none; }
+  .announce { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 600; text-align: left; flex-wrap: nowrap; }
+  .announce b { text-transform: uppercase; letter-spacing: 0.08em; flex: none; }
+  .hero-strip { flex-direction: column; gap: 14px; }
+  .hero-strip li { padding: 0; border-left: 0; flex-direction: row; align-items: baseline; gap: 10px; }
+  .hero-strip b { font-size: 16px; flex: none; }
+  .hero-actions .pill { width: 100%; }
+  .hero::after { background: linear-gradient(180deg, rgba(14,18,24,0.72) 0%, rgba(14,18,24,0.6) 55%, rgba(14,18,24,0.86) 100%); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 /* Blog teaser */
@@ -439,8 +563,8 @@ section { padding: 96px 0; }
   <div class="wrap header-row">
     <a class="brand" href="#inicio" aria-label="Kapptek"><img class="brand-logo" src="img/logo.png" alt="Kapptek · optimization beyond" width="119" height="26"></a>
     <nav class="nav" id="site-nav" aria-label="Principal">
+      <a href="#otr-agent">OTR Agent</a>
       <a href="#soluciones" data-i18n="nav.solutions">Soluciones</a>
-      <a href="#enfoque" data-i18n="nav.approach">Enfoque</a>
       <a href="#ciberseguridad" data-i18n="nav.security">Ciberseguridad</a>
       <a href="#nosotros" data-i18n="nav.about">Nosotros</a>
       <a href="blog/index.html">Blog</a>
@@ -461,33 +585,19 @@ section { padding: 96px 0; }
 <div class="hero" id="inicio">
   <div class="hero-alt" aria-hidden="true"></div>
   <div class="wrap">
-    <a class="announce" href="#otr-agent"><b data-i18n="an.new">Nuevo</b><span data-i18n="an.text">OTR Agent: agente virtual operativo 24x7</span><i data-i18n="an.link">Ver soluciones →</i></a>
-    <h1 data-i18n="hero.title">Su planta en el <span class="grad">mejor punto de operación.</span></h1>
-    <p class="hero-lead" data-i18n="hero.lead">Mida, balancee, diagnostique y controle el proceso en tiempo real. <b>Kapptek</b> optimiza plantas de procesamiento de minerales con IA aplicada al proceso, turno tras turno.</p>
+    <a class="announce" href="#opc-enlace"><b data-i18n="an.new">Gratis</b><span data-i18n="an.text">OPC Enlace: diagnóstico de su comunicación OPC</span><i data-i18n="an.link">Descargar →</i></a>
+    <h1 data-i18n="hero.title">Una nueva forma<br><span class="grad">de operar.</span></h1>
+    <p class="hero-lead" data-i18n="hero.lead"><b>Kapptek</b> optimiza plantas de procesamiento de minerales con IA aplicada al proceso. Nuestro ecosistema cumple las funciones de un operador experimentado: percibe, entiende, decide, actúa y explica, y además aprende de la operación.</p>
     <div class="hero-actions">
-      <a class="pill pill-orange" href="#contacto" data-i18n="cta.demo">Solicitar una demostración</a>
-      <a class="pill pill-light" href="#soluciones" data-i18n="cta.solutions">Ver soluciones</a>
+      <a class="pill pill-orange" href="#contacto" data-i18n="cta.demo">Solicitar demostración</a>
+      <a class="pill pill-light" href="#otr-agent" data-i18n="cta.agent">Conocer OTR Agent</a>
     </div>
-    <a class="hero-free" href="#opc-enlace"><b data-i18n="hf.tag">Gratis</b><span data-i18n="hf.text">OPC Enlace diagnostica y corrige su comunicación OPC.</span><i data-i18n="hf.link">Descargar →</i></a>
+    <ul class="hero-strip">
+      <li><b>24x7</b><span data-i18n="hs.a">Operación continua en planta</span></li>
+      <li><b data-i18n="stat.bn">Internacional</b><span data-i18n="hs.b">Soporte integrado y remoto</span></li>
+      <li><b data-i18n="stat.cn">Ecosistema completo</b><span data-i18n="hs.c">Visión, balance, lazos y control</span></li>
+    </ul>
 
-    <div class="console" aria-label="Ejemplo ilustrativo">
-      <div class="console-bar"><span class="live"></span><span data-i18n="co.title">OTR Agent · modo Automático</span><span data-i18n="co.note">Ejemplo ilustrativo</span></div>
-      <div class="console-rows">
-        <div class="console-row"><em data-i18n="co.k1">Medir</em><span data-i18n="co.t1">OTR Agent detecta una desviación en el controlador.</span></div>
-        <div class="console-row"><em data-i18n="co.k2">Decidir</em><span data-i18n="co.t2">Una regla determinista, con el contexto del especialista, ajusta la consigna.</span></div>
-        <div class="console-row"><em data-i18n="co.k3">Explicar</em><span data-i18n="co.t3">El agente virtual explica y la razón queda registrada y visible para el operador.</span></div>
-      </div>
-      <div class="console-progress">
-        <div><span data-i18n="co.p">Punto de trabajo sostenido</span><span>24x7</span></div>
-        <div class="bar"><span></span></div>
-      </div>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><div class="stat-num">24x7</div><div class="stat-label" data-i18n="stat.a">Nuestros sistemas operan en la planta de forma continua, todos los turnos.</div></div>
-      <div class="stat"><div class="stat-num" data-i18n="stat.bn">Internacional</div><div class="stat-label" data-i18n="stat.b">Operamos en distintos países, con soporte integrado y atención remota.</div></div>
-      <div class="stat"><div class="stat-num" data-i18n="stat.cn">Ecosistema completo</div><div class="stat-label" data-i18n="stat.c">Visión artificial, balance metalúrgico, lazos de control y control avanzado.</div></div>
-    </div>
   </div>
 </div>
 
@@ -502,7 +612,7 @@ section { padding: 96px 0; }
       <div class="compare-card today">
         <h3 data-i18n="ch.col1">Lo que ocurre hoy</h3>
         <ul>
-          <li data-i18n="ch.p1">Cada turno opera a su manera y a su ritmo</li>
+          <li data-i18n="ch.p1">La operación depende de quién está de turno</li>
           <li data-i18n="ch.p2">Expertos que rotan</li>
           <li data-i18n="ch.p3">Datos dispersos</li>
           <li data-i18n="ch.p4">Estudios que envejecen</li>
@@ -511,7 +621,7 @@ section { padding: 96px 0; }
       <div class="compare-card kapptek">
         <h3 data-i18n="ch.col2">Con Kapptek</h3>
         <ul>
-          <li><span data-i18n="ch.a1">Un agente virtual operando 24x7</span><small data-i18n="ch.d1">Sostiene la planta en el punto de trabajo definido.</small></li>
+          <li><span data-i18n="ch.a1">Un operador virtual, las 24 horas</span><small data-i18n="ch.d1">Aplica el mismo criterio en todos los turnos.</small></li>
           <li><span data-i18n="ch.a2">Cada decisión queda trazada</span><small data-i18n="ch.d2">El conocimiento operativo queda en el sistema.</small></li>
           <li><span data-i18n="ch.a3">Balance metalúrgico reconciliado</span><small data-i18n="ch.d3">Una sola versión de los datos para decidir.</small></li>
           <li><span data-i18n="ch.a4">Diagnóstico operativo siempre activo</span><small data-i18n="ch.d4">Un asesor de tiempo completo para la operación.</small></li>
@@ -521,20 +631,98 @@ section { padding: 96px 0; }
   </div>
 </section>
 
+<section id="otr-agent" class="agent lines-wrap">
+  <div class="wrap">
+    <div class="agent-top">
+      <div class="agent-copy">
+        <h2 data-i18n="ap.title">OTR Agent decide. <span class="grad">La IA lo explica.</span></h2>
+        <p class="agent-lead" data-i18n="p4.desc">El operador virtual de la planta: lee el proceso, decide las consignas, actúa con resguardo, explica lo que hace y aprende de la operación, 24x7.</p>
+        <a class="pill pill-orange" href="#contacto" data-topic="OTR Agent" data-i18n="cta.agent.demo">Solicitar demostración</a>
+      </div>
+      <div class="console" aria-label="Ejemplo ilustrativo">
+        <div class="console-bar"><span class="live"></span><span data-i18n="co.title">OTR Agent · modo Automático</span><span data-i18n="co.note">Ejemplo ilustrativo</span></div>
+        <div class="console-rows">
+          <div class="console-row"><em data-i18n="co.k1">Percibir</em><span data-i18n="co.t1">OTR Agent lee el proceso y detecta una desviación.</span></div>
+          <div class="console-row"><em data-i18n="co.k2">Decidir</em><span data-i18n="co.t2">Integra las estrategias de la planta y ajusta la consigna, dentro de los límites definidos.</span></div>
+          <div class="console-row"><em data-i18n="co.k3">Explicar</em><span data-i18n="co.t3">El agente virtual explica qué pasa y por qué, y la razón queda registrada.</span></div>
+          <div class="console-row"><em data-i18n="co.k4">Aprender</em><span data-i18n="co.t4">Mide el resultado del ajuste y lo guarda en la base de conocimiento de la planta.</span></div>
+        </div>
+        <div class="console-progress">
+          <div><span data-i18n="co.p">Punto de trabajo sostenido</span><span>24x7</span></div>
+          <div class="bar"><span></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg></div>
+        <div><h3 data-i18n="ap.h1">Ninguna decisión sin razón</h3><p data-i18n="ap.t1">Las decisiones siguen reglas claras y repetibles, construidas con el contexto de los especialistas de la planta. La IA resume, responde y explica.</p></div>
+      </div>
+      <div class="card">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+        <div><h3 data-i18n="ap.h2">Autonomía a su ritmo</h3><p data-i18n="ap.t2">La planta define cuánta autonomía entrega al sistema, y la entrega de forma gradual.</p>
+          <ul class="chips"><li data-i18n="ap.m0">Observar</li><li data-i18n="ap.m1">Recomendar</li><li data-i18n="ap.m2">Confirmar</li><li data-i18n="ap.m3">Automático</li></ul></div>
+      </div>
+      <div class="card">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21a2 2 0 0 0 2 2h13v-4M9 8h6M9 12h4"/></svg></div>
+        <div><h3 data-i18n="ap.h3">Cada turno suma conocimiento</h3><p data-i18n="ap.t3">La base Plant Knowledge Intelligence reúne lo que saben los especialistas y lo que el sistema aprende al operar, y lo aplica igual en todos los turnos.</p></div>
+      </div>
+      <div class="card">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div><h3 data-i18n="ap.h4">Sin internet.<br>Sin cajas negras.</h3><p data-i18n="ap.t4">Todo corre dentro de la red de planta, sin acceso a internet, y cada acción queda registrada con su razón.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ecosistema" class="eco-section">
+  <div class="wrap">
+    <div class="eco-panel">
+      <div class="head-center">
+        <span class="tag" data-i18n="eco.eyebrow">Ecosistema Kapptek</span>
+        <h2 data-i18n="eco.title">Todo conectado alrededor de <span class="grad">OTR Agent.</span></h2>
+        <p data-i18n="eco.lead">Cada aplicación cumple un rol, y juntas operan la planta.</p>
+      </div>
+      <div class="eco-grid">
+        <div class="eco-zone eco-zone-a" data-i18n="eco.z1">Medir</div>
+        <div class="eco-zone eco-zone-b" data-i18n="eco.z2">Operar</div>
+        <div class="eco-zone eco-zone-c" data-i18n="eco.z3">Actuar en la planta</div>
+        <div class="eco-node eco-serie"><div class="eco-head"><span class="eco-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3l2-3h8l2 3h3v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><h3>Serie ID</h3><div class="eco-role" data-i18n="eco.r1">Ve la planta</div></div></div><p data-i18n="eco.t1">Mide en línea con visión artificial.</p></div>
+        <div class="eco-node eco-amina"><div class="eco-head"><span class="eco-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 20h14M5 8h14M5 8l-2.5 6a3 3 0 0 0 5 0zM19 8l-2.5 6a3 3 0 0 0 5 0z"/></svg></span><div><h3>Amina VM</h3><div class="eco-role" data-i18n="eco.r2">Mide el resultado</div></div></div><p data-i18n="eco.t2">Balances metalúrgicos en línea, con datos consistentes.</p></div>
+        <div class="eco-link eco-link-a" aria-hidden="true"><span data-i18n="eco.a1">mediciones</span><i></i></div>
+        <div class="eco-link eco-link-b" aria-hidden="true"><span data-i18n="eco.a2">balances</span><i></i></div>
+        <div class="eco-node eco-core">
+          <svg class="eco-ring" viewBox="0 0 90 90" aria-hidden="true"><circle class="ring-base" cx="45" cy="45" r="38"/><circle class="ring-arc" cx="45" cy="45" r="38"/><circle class="ring-dot" cx="45" cy="45" r="7"/></svg>
+          <h3>OTR Agent</h3>
+          <div class="eco-role" data-i18n="eco.r3">Operador virtual de la planta</div>
+          <p data-i18n="eco.t3">Decide las consignas, explica lo que hace y aprende de cada resultado.</p>
+          <span class="eco-pki">PKI · Plant Knowledge Intelligence</span>
+        </div>
+        <div class="eco-link eco-link-wide eco-link-c" aria-hidden="true"><span data-i18n="eco.a3">consignas</span><i></i><i class="rev"></i><span data-i18n="eco.a4">lectura</span></div>
+        <div class="eco-node eco-nexus"><div class="eco-head"><span class="eco-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 7.9-8 9-4.8-1.1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><h3>OPC Nexus</h3><div class="eco-role" data-i18n="eco.r4">Protege el canal</div></div></div><p data-i18n="eco.t4">Comunicación estable y resguardada.</p></div>
+        <div class="eco-link eco-link-wide eco-link-d" aria-hidden="true"><i></i><i class="rev"></i></div>
+        <div class="eco-node eco-dcs eco-external"><div class="eco-head"><span class="eco-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></span><div><h3 data-i18n="eco.h5">Sistema de control</h3><div class="eco-role" data-i18n="eco.r5">De la planta</div></div></div><p data-i18n="eco.t5">Mantiene cada lazo en su consigna.</p></div>
+        <div class="eco-link eco-link-wide eco-link-e" aria-hidden="true"><i class="rev"></i><span data-i18n="eco.a5">sintonía</span></div>
+        <div class="eco-node eco-pulso"><div class="eco-head"><span class="eco-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-7 4 14 2.5-7h5"/></svg></span><div><h3>Pulso</h3><div class="eco-role" data-i18n="eco.r6">Mantiene los lazos en forma</div></div></div><p data-i18n="eco.t6">Vigila y sintoniza automáticamente los lazos de control.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="soluciones" class="lines-wrap">
   <div class="wrap">
-    <div class="head-left">
+    <div class="head-left head-stack">
       <h2 data-i18n="sol.title">Nuestras soluciones</h2>
-      <p data-i18n="sol.lead">Un ecosistema que sigue la señal desde la cámara en terreno hasta el sistema de control.</p>
+      <p data-i18n="sol.lead">Las aplicaciones que le entregan a OTR Agent medición, balance, lazos de control sanos y comunicación estable.</p>
     </div>
     <div class="lines">
 
       <article class="line" id="serie-id">
         <div class="line-dark">
-          <span class="line-step" data-i18n="p1.step">01 · Medir</span>
+          <span class="line-step" data-i18n="p1.step">Medir</span>
           <h3>Serie ID</h3>
           <p data-i18n="p1.desc">Identifica desviaciones operativas con visión artificial, midiendo en línea.</p>
-          <a class="sq-btn" href="#contacto" data-topic="Serie ID" data-i18n="cta.more">Solicitar demo</a>
+          <a class="sq-btn" href="#contacto" data-topic="Serie ID" data-i18n="cta.more">Solicitar demostración</a>
         </div>
         <div class="line-media"><img class="line-photo" src="img/serie-id.jpg" alt="Cámara de visión artificial detectando una maraña de alambre en la descarga de mineral de un camión" loading="lazy" width="960" height="536"><div class="line-info">
           <div class="line-icon"><span data-i18n="p1.kind">Visión artificial</span></div>
@@ -550,10 +738,10 @@ section { padding: 96px 0; }
 
       <article class="line" id="amina-vm">
         <div class="line-dark">
-          <span class="line-step" data-i18n="p2.step">02 · Balancear</span>
+          <span class="line-step" data-i18n="p2.step">Balancear</span>
           <h3>Amina VM</h3>
           <p data-i18n="p2.desc">El metalurgista virtual: balances metalúrgicos en línea sobre datos reconciliados.</p>
-          <a class="sq-btn" href="#contacto" data-topic="Amina VM" data-i18n="cta.more">Solicitar demo</a>
+          <a class="sq-btn" href="#contacto" data-topic="Amina VM" data-i18n="cta.more">Solicitar demostración</a>
         </div>
         <div class="line-media"><img class="line-photo" src="img/amina-vm.jpg" alt="Vista elevada de una planta concentradora con los flujos de material trazados como líneas" loading="lazy" width="960" height="536"><div class="line-info">
           <div class="line-icon"><span data-i18n="p2.kind">Balance metalúrgico</span></div>
@@ -569,10 +757,10 @@ section { padding: 96px 0; }
 
       <article class="line" id="pulso">
         <div class="line-dark">
-          <span class="line-step" data-i18n="p3.step">03 · Diagnosticar</span>
+          <span class="line-step" data-i18n="p3.step">Diagnosticar</span>
           <h3>Pulso</h3>
           <p data-i18n="p3.desc"><b>Autosintonía de lazos de control.</b> Evalúa y diagnostica cada lazo, y recupera su desempeño sin pruebas en planta.</p>
-          <a class="sq-btn" href="#sintonia" data-i18n="cta.pulso">Ver Pulso</a>
+          <a class="sq-btn" href="pulso.html" data-i18n="cta.pulso">Ver Pulso</a>
         </div>
         <div class="line-media"><img class="line-photo" src="img/pulso.jpg" alt="Transmisor y válvula de control sobre una tubería, con una señal que oscila y se estabiliza" loading="lazy" width="960" height="536"><div class="line-info">
           <div class="line-icon"><span data-i18n="p3.kind">Lazos de control</span></div>
@@ -585,34 +773,12 @@ section { padding: 96px 0; }
         </div></div>
       </article>
 
-      <article class="line core" id="otr-agent">
-        <div class="line-dark">
-          <span class="line-step" data-i18n="p4.step">04 · Controlar</span>
-          <h3>OTR Agent</h3>
-          <p data-i18n="p4.desc">Un agente virtual operativo que trabaja 24x7 y explica cada una de sus decisiones.</p>
-          <a class="sq-btn" href="#contacto" data-topic="OTR Agent" data-i18n="cta.more">Solicitar demo</a>
-        </div>
-        <div class="line-media"><img class="line-photo" src="img/otr-agent.jpg" alt="Molino en operación al anochecer, rodeado por un anillo de luz con líneas hacia la correa de alimentación y los hidrociclones" loading="lazy" width="960" height="536"><div class="line-info">
-          <div class="line-icon"><span data-i18n="p4.kind">Control avanzado</span></div>
-          <p class="line-pain" data-i18n="p4.pain">Cada turno opera a su manera y a su ritmo.</p>
-          <ul class="chips">
-            <li data-i18n="p4.c1">Control PID y MPC</li>
-            <li data-i18n="p4.c2">Lógica difusa</li>
-            <li data-i18n="p4.c3">Inferencia</li>
-            <li data-i18n="p4.c4">KPI económicos</li>
-            <li data-i18n="p4.c5">Historiador y analítica</li>
-            <li data-i18n="p4.c6">Habilidades</li>
-            <li data-i18n="p4.c7">Contexto</li>
-          </ul>
-        </div></div>
-      </article>
-
       <article class="line" id="opc-nexus">
         <div class="line-dark">
-          <span class="line-step" data-i18n="p5.step">05 · Conectar</span>
+          <span class="line-step" data-i18n="p5.step">Conectar</span>
           <h3>OPC Nexus</h3>
           <p data-i18n="p5.desc">Une clientes OPC DA y UA en un solo puente hacia el sistema de control.</p>
-          <a class="sq-btn" href="#contacto" data-topic="OPC Nexus" data-i18n="cta.more">Solicitar demo</a>
+          <a class="sq-btn" href="#contacto" data-topic="OPC Nexus" data-i18n="cta.more">Solicitar demostración</a>
         </div>
         <div class="line-media"><img class="line-photo" src="img/opc-nexus.jpg" alt="Sala de gabinetes de control con varias líneas de datos que se unen en un servidor y siguen como una sola hacia el sistema de control" loading="lazy" width="960" height="536"><div class="line-info">
           <div class="line-icon"><span data-i18n="p5.kind">Comunicaciones</span></div>
@@ -625,74 +791,22 @@ section { padding: 96px 0; }
         </div></div>
       </article>
 
-      <article class="line" id="servicios">
-        <div class="line-dark">
-          <span class="line-step" data-i18n="p6.step">Equipo experto</span>
-          <h3 data-i18n="p6.name">Servicios</h3>
-          <p data-i18n="p6.desc">Especialistas con conocimiento operativo que acompañan al software en la planta.</p>
-          <a class="sq-btn" href="#contacto" data-topic="Servicios" data-i18n="cta.talk">Conversemos</a>
-        </div>
-        <div class="line-media"><img class="line-photo" src="img/servicios.jpg" alt="Especialista con casco y chaleco revisando su teléfono en una sala de equipos de la planta" loading="lazy" width="960" height="536"><div class="line-info">
-          <div class="line-icon"><span data-i18n="p6.kind">Servicios especializados</span></div>
-          <p class="line-pain" data-i18n="p6.pain">Soporte integrado, con atención remota internacional.</p>
-          <ul class="chips">
-            <li data-i18n="p6.c1">Auditorías de optimización y control</li>
-            <li data-i18n="p6.c2">Entrenamiento</li>
-            <li data-i18n="p6.c3">Soporte remoto</li>
-          </ul>
-        </div></div>
-      </article>
-
     </div>
   </div>
 </section>
 
-<section id="sintonia" class="tune">
-  <div class="wrap">
-    <div class="head-center">
-      <span class="tag" data-i18n="tu.eyebrow">Pulso · Lazos de control</span>
-      <h2 data-i18n="tu.title">Evalúa, diagnostica y <span class="grad">sintoniza automáticamente</span> sus lazos de control.</h2>
-      <p data-i18n="tu.lead">Pulso supervisa de forma continua el desempeño de los lazos de la planta, diagnostica la causa de los problemas y los sintoniza automáticamente.</p>
-    </div>
-    <div class="tune-caps">
-      <div class="tune-step"><span class="tune-num" data-i18n="pc.k1">Evalúa</span><h3 data-i18n="pc.h1">Un puntaje de salud por lazo</h3><p data-i18n="pc.t1">Lee las cuatro señales de cada lazo (variable de proceso, setpoint, salida y modo) y combina, con pesos configurables, lo que importa para su desempeño.</p>
-        <ul class="chips"><li data-i18n="pc.c11">Tiempo en automático</li><li data-i18n="pc.c12">Variabilidad</li><li data-i18n="pc.c13">Saturación</li><li data-i18n="pc.c14">Mínima varianza</li></ul></div>
-      <div class="tune-step"><span class="tune-num" data-i18n="pc.k2">Diagnostica</span><h3 data-i18n="pc.h2">La causa, no solo el síntoma</h3><p data-i18n="pc.t2">Etiqueta la causa del mal desempeño y agrupa las oscilaciones comunes a varios lazos para apuntar al lazo que las origina.</p>
-        <ul class="chips"><li data-i18n="pc.c21">Oscilación</li><li data-i18n="pc.c22">Agarre de válvula</li><li data-i18n="pc.c23">Sintonía lenta o agresiva</li><li data-i18n="pc.c24">Sensor ruidoso o congelado</li><li data-i18n="pc.c25">Tiempo muerto dominante</li><li data-i18n="pc.c26">Cambios frecuentes de modo</li></ul></div>
-      <div class="tune-step"><span class="tune-num" data-i18n="pc.k3">Prioriza</span><h3 data-i18n="pc.h3">Dónde intervenir primero</h3><p data-i18n="pc.t3">Traduce el desempeño a impacto económico según la producción, el precio y los costos de cada lazo, y avisa cuando un lazo se degrada.</p>
-        <ul class="chips"><li data-i18n="pc.c31">Mapa de salud por área</li><li data-i18n="pc.c32">Ranking de los peores lazos</li><li data-i18n="pc.c33">Evolución diaria</li><li data-i18n="pc.c34">Reportes y avisos</li></ul></div>
-    </div>
-    <h3 class="tune-h3" data-i18n="tu.sub">Sintonía automática, <span class="grad">sin pruebas en planta.</span></h3>
-    <p class="tune-h3-lead" data-i18n="tu.sublead">Sobre esa base, Pulso aprende del historial de la operación, calcula la mejor sintonía para cada lazo PID y lo sintoniza automáticamente con los parámetros calculados.</p>
-    <ul class="tune-benefits">
-      <li><b data-i18n="tb.h1">Sin pruebas en planta</b><span data-i18n="tb.t1">Usa los cambios normales de la operación. No hay que perturbar el proceso.</span></li>
-      <li><b data-i18n="tb.h2">Sin cálculos manuales</b><span data-i18n="tb.t2">Pulso hace el modelo, la sintonía y las conversiones de unidades.</span></li>
-      <li><b data-i18n="tb.h3">Siempre activo</b><span data-i18n="tb.t3">Revisa los lazos de forma programada, no en una campaña puntual.</span></li>
-      <li><b data-i18n="tb.h4">Sintonía respaldada</b><span data-i18n="tb.t4">Cada propuesta se simula y debe cumplir un margen de robustez.</span></li>
-    </ul>
-    <p class="tune-sub mono-label" data-i18n="tu.how">Cómo lo hace</p>
-    <div class="tune-steps">
-      <div class="tune-step"><span class="tune-num">01</span><h3 data-i18n="tu.h1">Observa</h3><p data-i18n="tu.t1">Explora de forma programada el historial del lazo (PV, SP, salida y modo) y detecta los cambios que ocurren naturalmente en la operación.</p></div>
-      <div class="tune-step"><span class="tune-num">02</span><h3 data-i18n="tu.h2">Modela</h3><p data-i18n="tu.t2">De cada evento identifica un modelo del proceso y califica la calidad del ajuste.</p></div>
-      <div class="tune-step"><span class="tune-num">03</span><h3 data-i18n="tu.h3">Compara</h3><p data-i18n="tu.t3">Calcula sintonías candidatas con reglas reconocidas, las simula en lazo cerrado, exige un margen de robustez y marca la recomendada.</p></div>
-      <div class="tune-step"><span class="tune-num">04</span><h3 data-i18n="tu.h4">Sintoniza</h3><p data-i18n="tu.t4">Lleva la sintonía recomendada al sistema de control y sintoniza el lazo automáticamente.</p></div>
-    </div>
-    <div class="tune-meta">
-      <div class="tune-panel">
-        <h3 data-i18n="tu.m1">Pulso propone, usted ajusta</h3>
-        <p data-i18n="tu.m1a"><b>Pulso propone el enfoque:</b> seguimiento o rechazo de perturbaciones.</p>
-        <p data-i18n="tu.m1b"><b>Usted elige la agresividad:</b> agresiva, balanceada o conservadora.</p>
-      </div>
-      <div class="tune-panel is-key">
-        <h3 data-i18n="tu.m2">Compatibilidad</h3>
-        <p class="tune-lead" data-i18n="tu.m2lead">Trabaja con los principales sistemas de control distribuido del mercado y conoce el formato de sus bloques PID.</p>
-        <p data-i18n="tu.m2a">Se conecta por OPC UA u OPC DA, o a un historiador o base de datos.</p>
-        <p data-i18n="tu.m2b">Interfaz en español, inglés, portugués, francés y alemán, con permisos por rol y registro de auditoría.</p>
-      </div>
-    </div>
-    <div class="tune-result">
-      <p data-i18n="tu.result">El resultado: lazos evaluados de forma continua y sintonizados automáticamente, con el modelo y la regla que respaldan cada constante.</p>
-      <a class="pill pill-orange" href="#contacto" data-topic="Pulso" data-i18n="tu.cta">Solicitar demo de Pulso</a>
+<section id="servicios" class="services">
+  <div class="wrap services-grid">
+    <img class="services-photo" src="img/servicios.jpg" alt="Especialista con casco y chaleco revisando su teléfono en una sala de equipos de la planta" loading="lazy" width="960" height="536">
+    <div class="services-copy">
+      <h2 data-i18n="sv.title">Servicios con <span class="grad">conocimiento operativo.</span></h2>
+      <p class="services-lead" data-i18n="sv.lead">Nuestros especialistas acompañan al software en la planta.</p>
+      <dl class="services-list">
+        <div><dt data-i18n="sv.h1">Auditorías</dt><dd data-i18n="sv.t1">De optimización y de control de procesos.</dd></div>
+        <div><dt data-i18n="sv.h2">Entrenamiento</dt><dd data-i18n="sv.t2">Para el equipo de planta.</dd></div>
+        <div><dt data-i18n="sv.h3">Soporte</dt><dd data-i18n="sv.t3">Integrado, con atención remota internacional.</dd></div>
+      </dl>
+      <a class="pill pill-dark" href="#contacto" data-topic="Servicios" data-i18n="cta.talk">Conversemos</a>
     </div>
   </div>
 </section>
@@ -704,10 +818,10 @@ section { padding: 96px 0; }
       <h2>Kapptek OPC Enlace</h2>
       <p class="enlace-lead" data-i18n="en.lead">La aplicación gratuita que diagnostica, corrige y verifica la comunicación OPC entre sus equipos y el sistema de control de planta.</p>
       <ul class="enlace-list">
-        <li><small>01</small><b data-i18n="en.h1">Diagnostica y corrige</b><span data-i18n="en.t1">Revisa todo lo que necesita la comunicación OPC Classic (DCOM) y OPC UA: seguridad, cuentas y permisos, firewall, red, servicios, hora, puertos y certificados. Cada hallazgo explica cómo repararlo, con corrección automática reversible cuando es posible.</span></li>
-        <li><small>02</small><b data-i18n="en.h2">Replica la configuración</b><span data-i18n="en.t2">Exporta la configuración de un equipo que ya funciona y la importa en otro del mismo sitio, comparando ítem por ítem antes de aplicar.</span></li>
-        <li><small>03</small><b data-i18n="en.h3">Prueba la comunicación</b><span data-i18n="en.t3">Se conecta como cliente a servidores OPC DA, AE, HDA y UA para navegar, leer, escribir y suscribirse, y traduce cada error a su causa y su corrección.</span></li>
-        <li><small>04</small><b data-i18n="en.h4">Audita clientes OPC</b><span data-i18n="en.t4">Actúa como servidor de prueba para comprobar que los clientes de terceros liberan sus conexiones y cómo reaccionan ante cortes o mala calidad de datos, antes de conectarlos al sistema de control. Entrega un informe de auditoría.</span></li>
+        <li><b data-i18n="en.h1">Diagnostica y corrige</b><span data-i18n="en.t1">Revisa todo lo que necesita la comunicación OPC Classic (DCOM) y OPC UA: seguridad, cuentas y permisos, firewall, red, servicios, hora, puertos y certificados. Cada hallazgo explica cómo repararlo, con corrección automática reversible cuando es posible.</span></li>
+        <li><b data-i18n="en.h2">Replica la configuración</b><span data-i18n="en.t2">Exporta la configuración de un equipo que ya funciona y la importa en otro del mismo sitio, comparando ítem por ítem antes de aplicar.</span></li>
+        <li><b data-i18n="en.h3">Prueba la comunicación</b><span data-i18n="en.t3">Se conecta como cliente a servidores OPC DA, AE, HDA y UA para navegar, leer, escribir y suscribirse, y traduce cada error a su causa y su corrección.</span></li>
+        <li><b data-i18n="en.h4">Audita clientes OPC</b><span data-i18n="en.t4">Actúa como servidor de prueba para comprobar que los clientes de terceros liberan sus conexiones y cómo reaccionan ante cortes o mala calidad de datos, antes de conectarlos al sistema de control. Entrega un informe de auditoría.</span></li>
       </ul>
     </div>
     <div class="dl-card">
@@ -734,45 +848,10 @@ section { padding: 96px 0; }
   </div>
 </section>
 
-<section id="enfoque">
-  <div class="wrap">
-    <div class="head-center">
-      <span class="tag tag-solid" data-i18n="ap.eyebrow">Nuestro enfoque</span>
-      <h2 data-i18n="ap.title">OTR Agent decide. <span class="grad">La IA lo explica.</span></h2>
-      <p data-i18n="ap.lead">Decisiones de control 24x7, explicadas y auditables.</p>
-    </div>
-    <div class="cards">
-      <div class="card">
-        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg></div>
-        <div><h3 data-i18n="ap.h1">OTR Agent toma las decisiones</h3><p data-i18n="ap.t1">Decide las acciones de control 24x7 con reglas deterministas, que se pueden revisar y auditar. La IA explica cada decisión.</p></div>
-      </div>
-      <div class="card">
-        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
-        <div><h3 data-i18n="ap.h2">La operación define el modo</h3><p data-i18n="ap.t2">Cada estrategia trabaja en el modo que la operación elija.</p>
-          <ul class="chips"><li data-i18n="ap.m1">Recomendar</li><li data-i18n="ap.m2">Confirmar</li><li data-i18n="ap.m3">Automático</li></ul></div>
-      </div>
-      <div class="card">
-        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21a2 2 0 0 0 2 2h13v-4M9 8h6M9 12h4"/></svg></div>
-        <div><h3 data-i18n="ap.h3">El criterio del especialista, en cada turno</h3><p data-i18n="ap.t3">Las reglas se construyen con el contexto que aporta el especialista de proceso y se aplican igual en todos los turnos.</p></div>
-      </div>
-      <div class="card">
-        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <div><h3 data-i18n="ap.h4">Cada decisión queda trazada</h3><p data-i18n="ap.t4">Cada acción se registra con su razón y se puede auditar de inicio a fin con el agente virtual.</p></div>
-      </div>
-    </div>
-    <div class="steps">
-      <div class="step"><div class="step-num grad">01</div><h3 data-i18n="st.h1">Diagnóstico</h3><p data-i18n="st.t1">Revisamos el proceso, los datos y los lazos de control, y acordamos dónde está el valor.</p></div>
-      <div class="step"><div class="step-num grad">02</div><h3 data-i18n="st.h2">Plataforma</h3><p data-i18n="st.t2">Instalamos y configuramos el ecosistema en la planta, integrado al sistema de control.</p></div>
-      <div class="step"><div class="step-num grad">03</div><h3 data-i18n="st.h3">Operación</h3><p data-i18n="st.t3">Software as a Service con soporte integrado y soporte remoto internacional.</p></div>
-    </div>
-  </div>
-</section>
-
 <section id="ciberseguridad" class="secure-section">
   <div class="wrap">
     <div class="secure">
       <div>
-        <span class="tag" data-i18n="se.eyebrow">Ciberseguridad</span>
         <h2 data-i18n="se.title">La ciberseguridad es <span class="grad">nuestra prioridad.</span></h2>
         <p class="secure-lead" data-i18n="se.lead">Cumplimos de forma consistente los altos estándares de ciberseguridad que exigen las plantas, en cada instalación.</p>
         <svg class="secure-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 3.5v6.5c0 5-3.6 9-9 10-5.4-1-9-5-9-10V5.5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
@@ -786,14 +865,9 @@ section { padding: 96px 0; }
   </div>
 </section>
 
-<section class="band" aria-label="Planta">
-  <div class="wrap"><p data-i18n="band.text">Tecnología que trabaja en la planta, turno tras turno.</p></div>
-</section>
-
 <section id="nosotros" class="lines-wrap">
   <div class="wrap about">
     <div>
-      <span class="tag" style="background:#fff" data-i18n="ab.eyebrow">Nosotros</span>
       <h2 data-i18n="ab.title">Tecnología propia, <span class="grad">probada en planta.</span></h2>
       <p class="about-text" data-i18n="ab.p1">Desarrollamos nuestra propia tecnología para plantas de procesamiento de minerales y la operamos internacionalmente, con sistemas que trabajan 24x7 y soporte remoto.</p>
       <ul class="checks">
@@ -811,13 +885,20 @@ section { padding: 96px 0; }
       <div class="place"><b>Canadá<small>West Vancouver</small></b><span>3849 Bayridge Ave, West Vancouver, BC</span></div>
     </div>
   </div>
+  <div class="wrap">
+    <h3 class="steps-title" data-i18n="st.label">Cómo trabajamos</h3>
+    <div class="steps">
+      <div class="step"><h3 data-i18n="st.h1">Diagnóstico</h3><p data-i18n="st.t1">Revisamos el proceso, los datos y los lazos de control, y acordamos dónde está el valor.</p></div>
+      <div class="step"><h3 data-i18n="st.h2">Plataforma</h3><p data-i18n="st.t2">Instalamos y configuramos el ecosistema en la planta, integrado al sistema de control.</p></div>
+      <div class="step"><h3 data-i18n="st.h3">Operación</h3><p data-i18n="st.t3">Software as a Service con soporte integrado y soporte remoto internacional.</p></div>
+    </div>
+  </div>
 </section>
 
 <section id="blog">
   <div class="wrap">
     <div class="head-left">
       <div>
-        <span class="tag">Blog</span>
         <h2 data-i18n="bl.title">Ideas para operar <span class="grad">mejor la planta.</span></h2>
       </div>
       <a class="pill pill-light" href="blog/index.html" data-i18n="bl.all">Ver todos los artículos</a>
@@ -899,6 +980,8 @@ section { padding: 96px 0; }
 </section>
 </main>
 
+<a class="pill pill-orange mobile-cta" href="#contacto" data-i18n="cta.demo.short">Solicitar demostración</a>
+
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
@@ -908,11 +991,11 @@ section { padding: 96px 0; }
       </div>
       <div>
         <h3 data-i18n="ft.h1">Soluciones</h3>
-        <ul><li><a href="#serie-id">Serie ID</a></li><li><a href="#amina-vm">Amina VM</a></li><li><a href="#pulso">Pulso</a></li><li><a href="#otr-agent">OTR Agent</a></li><li><a href="#opc-nexus">OPC Nexus</a></li><li><a href="#opc-enlace">OPC Enlace</a></li></ul>
+        <ul><li><a href="#otr-agent">OTR Agent</a></li><li><a href="#serie-id">Serie ID</a></li><li><a href="#amina-vm">Amina VM</a></li><li><a href="pulso.html">Pulso</a></li><li><a href="#opc-nexus">OPC Nexus</a></li><li><a href="#opc-enlace">OPC Enlace</a></li></ul>
       </div>
       <div>
         <h3 data-i18n="ft.h2">Empresa</h3>
-        <ul><li><a href="#enfoque" data-i18n="nav.approach">Enfoque</a></li><li><a href="#ciberseguridad" data-i18n="nav.security">Ciberseguridad</a></li><li><a href="#servicios" data-i18n="p6.name">Servicios</a></li><li><a href="#nosotros" data-i18n="nav.about">Nosotros</a></li><li><a href="blog/index.html">Blog</a></li><li><a href="#contacto" data-i18n="nav.contact">Contacto</a></li></ul>
+        <ul><li><a href="#ecosistema" data-i18n="nav.eco">Ecosistema</a></li><li><a href="#ciberseguridad" data-i18n="nav.security">Ciberseguridad</a></li><li><a href="#servicios" data-i18n="p6.name">Servicios</a></li><li><a href="#nosotros" data-i18n="nav.about">Nosotros</a></li><li><a href="blog/index.html">Blog</a></li><li><a href="#contacto" data-i18n="nav.contact">Contacto</a></li></ul>
       </div>
     </div>
     <p class="footer-note">© 2026 Kapptek OPT · <a href="privacidad.html" data-i18n="ft.privacy">Política de privacidad</a> · <button type="button" class="cookie-link" data-cookie-preferences>Preferencias de cookies</button></p>
@@ -925,36 +1008,51 @@ section { padding: 96px 0; }
 
   // ---------- English dictionary (Spanish lives in the markup) ----------
   var EN = {
-    "nav.solutions": "Solutions", "nav.approach": "Approach", "nav.about": "About us", "nav.contact": "Contact", "nav.menu": "Menu",
-    "cta.demo.short": "Request a demo", "cta.demo": "Request a demonstration", "cta.solutions": "See solutions", "cta.more": "Request demo", "cta.talk": "Let's talk",
-    "hf.tag": "Free", "hf.text": "OPC Enlace diagnoses and fixes your OPC communication.", "hf.link": "Download →",
-    "ft.privacy": "Privacy policy", "an.new": "New", "an.text": "OTR Agent: operational virtual agent, 24x7", "an.link": "See solutions →",
-    "hero.title": "Your plant at its <span class=\"grad\">best operating point.</span>",
-    "hero.lead": "Measure, balance, diagnose and control the process in real time. <b>Kapptek</b> optimizes mineral processing plants with AI applied to the process, shift after shift.",
+    "nav.solutions": "Solutions", "nav.eco": "Ecosystem", "nav.about": "About us", "nav.contact": "Contact", "nav.menu": "Menu",
+    "cta.demo.short": "Request a demo", "cta.demo": "Request a demo", "cta.solutions": "See solutions", "cta.more": "Request a demo", "cta.talk": "Let's talk",
+    "ft.privacy": "Privacy policy", "an.new": "Free", "an.text": "OPC Enlace: diagnostics for your OPC communication", "an.link": "Download →",
+    "hero.title": "A new way<br><span class=\"grad\">to operate.</span>",
+    "hero.lead": "<b>Kapptek</b> optimizes mineral processing plants with AI applied to the process. Our ecosystem performs the functions of an experienced operator: it perceives, understands, decides, acts and explains, and it also learns from the operation.",
     "co.title": "OTR Agent · Automatic mode", "co.note": "Illustrative example",
-    "co.k1": "Measure", "co.t1": "OTR Agent detects a deviation in the controller.",
-    "co.k2": "Decide", "co.t2": "A deterministic rule, with the specialist's context, adjusts the setpoint.",
-    "co.k3": "Explain", "co.t3": "The virtual agent explains, and the reason is logged and visible to the operator.",
+    "co.k1": "Perceive", "co.t1": "OTR Agent reads the process and detects a deviation.",
+    "co.k2": "Decide", "co.t2": "It integrates the plant's strategies and adjusts the setpoint, within the defined limits.",
+    "co.k3": "Explain", "co.t3": "The virtual agent explains what is happening and why, and the reason is logged.",
+    "co.k4": "Learn", "co.t4": "It measures the result of the adjustment and stores it in the plant's knowledge base.",
     "co.p": "Operating point held",
-    "stat.a": "Our systems run in the plant continuously, on every shift.", "stat.bn": "International", "stat.b": "We operate in several countries, with integrated support and remote assistance.", "stat.cn": "Complete ecosystem", "stat.c": "Machine vision, metallurgical balance, control loops and advanced control.",
+    "stat.bn": "International", "stat.cn": "Complete ecosystem", "cta.agent": "Meet OTR Agent", "cta.agent.demo": "Request a demo",
+    "hs.a": "Continuous operation in the plant", "hs.b": "Integrated and remote support", "hs.c": "Vision, balance, loops and control",
     "ch.eyebrow": "The challenge", "ch.title": "What the plant loses between one shift and the next",
     "ch.lead": "The plant's operational and economic KPIs depend on decisions made on every shift.",
     "ch.col1": "What happens today", "ch.col2": "With Kapptek",
-    "ch.p1": "Each shift operates its own way, at its own pace", "ch.p2": "Experts who move on", "ch.p3": "Scattered data", "ch.p4": "Studies that go stale",
-    "ch.a1": "A virtual agent working 24x7", "ch.d1": "It holds the plant at the defined operating point.",
+    "ch.p1": "The operation depends on who is on shift", "ch.p2": "Experts who move on", "ch.p3": "Scattered data", "ch.p4": "Studies that go stale",
+    "ch.a1": "A virtual operator, around the clock", "ch.d1": "It applies the same judgment on every shift.",
     "ch.a2": "Every decision is traced", "ch.d2": "Operating knowledge stays in the system.",
     "ch.a3": "Reconciled metallurgical balance", "ch.d3": "One version of the data to decide on.",
     "ch.a4": "Operational diagnosis, always on", "ch.d4": "A full-time advisor for the operation.",
-    "sol.title": "Our solutions", "sol.lead": "An ecosystem that follows the signal from the camera in the field to the control system.",
-    "p1.step": "01 · Measure", "p1.desc": "Spots operational deviations with machine vision, measuring online.", "p1.kind": "Machine vision", "p1.pain": "Deviations nobody sees in time.",
+    "sol.title": "Our solutions", "sol.lead": "The applications that give OTR Agent measurement, balance, healthy control loops and stable communication.",
+    "eco.eyebrow": "Kapptek ecosystem", "eco.title": "Everything connected around <span class=\"grad\">OTR Agent.</span>", "eco.lead": "Each application plays a role, and together they operate the plant.",
+    "eco.z1": "Measure", "eco.z2": "Operate", "eco.z3": "Act on the plant",
+    "eco.r1": "Sees the plant", "eco.t1": "Measures online with machine vision.",
+    "eco.r2": "Measures the result", "eco.t2": "Online metallurgical balances, with consistent data.",
+    "eco.r3": "The plant's virtual operator", "eco.t3": "It decides the setpoints, explains what it does and learns from every result.",
+    "eco.r4": "Protects the channel", "eco.t4": "Stable, safeguarded communication.",
+    "eco.h5": "Control system", "eco.r5": "The plant's own", "eco.t5": "Keeps every loop at its setpoint.",
+    "eco.r6": "Keeps the loops in shape", "eco.t6": "Monitors and automatically tunes the control loops.",
+    "eco.a1": "measurements", "eco.a2": "balances", "eco.a3": "setpoints", "eco.a4": "readings", "eco.a5": "tuning",
+    "sv.title": "Services with <span class=\"grad\">operating knowledge.</span>",
+    "sv.lead": "Our specialists work alongside the software in the plant.",
+    "sv.h1": "Audits", "sv.t1": "Of process optimization and process control.",
+    "sv.h2": "Training", "sv.t2": "For the plant team.",
+    "sv.h3": "Support", "sv.t3": "Integrated, with international remote assistance.",
+    "p1.step": "Measure", "p1.desc": "Spots operational deviations with machine vision, measuring online.", "p1.kind": "Machine vision", "p1.pain": "Deviations nobody sees in time.",
     "p1.c1": "FrothID · flotation froth", "p1.c2": "BallID · grinding balls", "p1.c3": "RockID · rock and particle size", "p1.c4": "FeedID · tramp material detection",
-    "p2.step": "02 · Balance", "p2.desc": "The virtual metallurgist: online metallurgical balances on reconciled data.", "p2.kind": "Metallurgical balance", "p2.pain": "Scattered data and balances that do not close.",
+    "p2.step": "Balance", "p2.desc": "The virtual metallurgist: online metallurgical balances on reconciled data.", "p2.kind": "Metallurgical balance", "p2.pain": "Scattered data and balances that do not close.",
     "p2.c1": "Mass balance", "p2.c2": "Reconciliation", "p2.c3": "Inventories", "p2.c4": "Metallurgical accounting",
-    "p3.step": "03 · Diagnose", "p3.desc": "<b>Control loop auto-tuning.</b> It assesses and diagnoses each loop, and restores its performance with no plant tests.", "p3.kind": "Control loops", "p3.pain": "Loops in manual, oscillating or poorly tuned.",
+    "p3.step": "Diagnose", "p3.desc": "<b>Control loop auto-tuning.</b> It assesses and diagnoses each loop, and restores its performance with no plant tests.", "p3.kind": "Control loops", "p3.pain": "Loops in manual, oscillating or poorly tuned.",
     "p3.c1": "Auto-tuning", "p3.c2": "Loop health and diagnosis", "p3.c3": "Intervention priority",
-    "p4.step": "04 · Control", "p4.desc": "An operational virtual agent that works 24x7 and explains each of its decisions.", "p4.kind": "Advanced control", "p4.pain": "Each shift operates its own way, at its own pace.",
-    "p4.c1": "PID and MPC control", "p4.c2": "Fuzzy logic", "p4.c3": "Inference", "p4.c4": "Economic KPIs", "p4.c5": "Historian and analytics", "p4.c6": "Skills", "p4.c7": "Context",
-    "p5.step": "05 · Connect", "p5.desc": "Joins OPC DA and UA clients in a single bridge to the control system.", "p5.kind": "Communications", "p5.pain": "Several systems, one bridge to plant control.", "p5.c3": "Control system (DCS)",
+    "p4.step": "The heart of the ecosystem", "p4.desc": "The plant's virtual operator: it reads the process, decides the setpoints, acts with safeguards, explains what it does and learns from the operation, 24x7.", "p4.kind": "Virtual operator", "p4.pain": "The operation depends on who is on shift.",
+    "p4.c1": "PKI · plant knowledge", "p4.c2": "Perceive", "p4.c3": "Understand", "p4.c4": "Decide", "p4.c5": "Act", "p4.c6": "Explain", "p4.c7": "Learn",
+    "p5.step": "Connect", "p5.desc": "Joins OPC DA and UA clients in a single bridge to the control system.", "p5.kind": "Communications", "p5.pain": "Several systems, one bridge to plant control.", "p5.c3": "Control system (DCS)",
     "p6.step": "Expert team", "p6.name": "Services", "p6.desc": "Specialists with operating knowledge who go with the software in the plant.", "p6.kind": "Specialized services", "p6.pain": "Integrated support, with international remote assistance.",
     "p6.c1": "Optimization and control audits", "p6.c2": "Training", "p6.c3": "Remote support",
     "tu.eyebrow": "Pulso · Control loops", "tu.title": "Assess, diagnose and <span class=\"grad\">automatically tune</span> your control loops.",
@@ -971,10 +1069,10 @@ section { padding: 96px 0; }
     "tu.h2": "Model", "tu.t2": "From each event it identifies a process model and rates the quality of the fit.",
     "tu.h3": "Compare", "tu.t3": "It calculates candidate tunings with recognized rules, simulates them in closed loop, requires a robustness margin and marks the recommended one.",
     "tu.h4": "Tune", "tu.t4": "It takes the recommended tuning to the control system and tunes the loop automatically.",
-    "tb.h1": "No plant tests", "tb.t1": "It uses the normal changes of the operation. There is no need to disturb the process.", "tb.h2": "No manual calculations", "tb.t2": "Pulso does the model, the tuning and the unit conversions.", "tb.h3": "Always on", "tb.t3": "It reviews the loops on a schedule, not in a one-off campaign.", "tb.h4": "Backed tuning", "tb.t4": "Every proposal is simulated and must meet a robustness margin.", "tu.how": "How it works",
+    "tb.h1": "No plant tests", "tb.t1": "It uses the normal changes of the operation. There is no need to disturb the process.", "tb.h2": "No manual calculations", "tb.t2": "Pulso does the model, the tuning and the unit conversions.", "tb.h3": "Always on", "tb.t3": "It reviews the loops on a schedule, not in a one-off campaign.", "tb.h4": "Backed tuning", "tb.t4": "Every proposal is simulated and must meet a robustness margin.", "tu.how": "How it does it and which systems it works with",
     "tu.m1": "Pulso proposes, you adjust", "tu.m1a": "<b>Pulso proposes the focus:</b> setpoint tracking or disturbance rejection.", "tu.m1b": "<b>You choose the aggressiveness:</b> aggressive, balanced or conservative.",
     "tu.m2": "Compatibility", "tu.m2lead": "It works with the leading distributed control systems on the market and knows the format of their PID blocks.", "tu.m2a": "It connects through OPC UA or OPC DA, or to a historian or database.", "tu.m2b": "Interface in Spanish, English, Portuguese, French and German, with role-based permissions and an audit log.",
-    "tu.result": "The result: loops assessed continuously and tuned automatically, with the model and the rule behind every constant.", "tu.cta": "Request a Pulso demo",
+    "tu.result": "The result: loops assessed continuously and tuned automatically, with the model and the rule behind every constant.", "tu.cta": "Request a demo",
     "en.eyebrow": "Free download", "en.lead": "The free application that diagnoses, fixes and verifies OPC communication between your computers and the plant control system.",
     "en.h1": "Diagnose and fix", "en.t1": "It checks everything OPC Classic (DCOM) and OPC UA communication needs: security, accounts and permissions, firewall, network, services, time, ports and certificates. Each finding explains how to repair it, with reversible automatic fixes where possible.",
     "en.h2": "Replicate the configuration", "en.t2": "It exports the configuration of a computer that already works and imports it into another one at the same site, comparing item by item before applying.",
@@ -993,13 +1091,13 @@ section { padding: 96px 0; }
     "se.s1h": "Security by design", "se.s1t": "We consider it in every product, from development to operation in the plant.",
     "se.s2h": "Within your architecture", "se.s2t": "Our systems run locally, on the plant network and under the security policies of each operation.",
     "se.s3h": "Controlled access", "se.s3t": "Access defined by role and actions logged.",
-    "ap.eyebrow": "Our approach", "ap.title": "OTR Agent decides. <span class=\"grad\">AI explains it.</span>", "ap.lead": "Control decisions 24x7, explained and auditable.",
-    "ap.h1": "OTR Agent makes the decisions", "ap.t1": "It decides control actions 24x7 with deterministic rules that can be reviewed and audited. AI explains each decision.",
-    "ap.h2": "The operation sets the mode", "ap.t2": "Each strategy runs in the mode the operation chooses.",
-    "ap.m1": "Recommend", "ap.m2": "Confirm", "ap.m3": "Automatic",
-    "ap.h3": "The specialist's judgment, on every shift", "ap.t3": "The rules are built with the context provided by the process specialist and are applied the same way on every shift.",
-    "ap.h4": "Every decision is traced", "ap.t4": "Each action is logged with its reason and can be audited end to end with the virtual agent.",
-    "st.h1": "Diagnosis", "st.t1": "We review the process, the data and the control loops, and agree on where the value is.",
+    "ap.title": "OTR Agent decides. <span class=\"grad\">AI explains it.</span>", "ap.lead": "",
+    "ap.h1": "No decision without a reason", "ap.t1": "Decisions follow clear, repeatable rules built with the context of the plant's specialists. AI summarizes, answers and explains.",
+    "ap.h2": "Autonomy at your pace", "ap.t2": "The plant defines how much autonomy it gives the system, and grants it gradually.",
+    "ap.m0": "Observe", "ap.m1": "Recommend", "ap.m2": "Confirm", "ap.m3": "Automatic",
+    "ap.h3": "Every shift adds knowledge", "ap.t3": "The Plant Knowledge Intelligence base brings together what the specialists know and what the system learns while operating, and applies it the same way on every shift.",
+    "ap.h4": "No internet.<br>No black boxes.", "ap.t4": "Everything runs inside the plant network, with no internet access, and every action is logged with its reason.",
+    "st.label": "How we work", "st.h1": "Diagnosis", "st.t1": "We review the process, the data and the control loops, and agree on where the value is.",
     "st.h2": "Platform", "st.t2": "We install and configure the ecosystem in the plant, integrated with the control system.",
     "st.h3": "Operation", "st.t3": "Software as a Service with integrated support and international remote support.",
     "ab.eyebrow": "About us", "ab.title": "Proprietary technology, <span class=\"grad\">proven in the plant.</span>",
@@ -1007,7 +1105,7 @@ section { padding: 96px 0; }
     "ab.f1": "Real plant operation", "ab.f1t": "Systems working 24x7 in plants in several countries.",
     "ab.f2": "Shown live", "ab.f2t": "We show the real system running.",
     "ab.f3": "One ecosystem", "ab.f3t": "Measurement, balance, diagnosis and control from the same team.",
-    "ab.places": "Where we are", "band.text": "Technology that works in the plant, shift after shift.",
+    "ab.places": "Where we are",
     "ct.title": "Let's talk <span class=\"grad\">about your plant.</span>", "ct.lead": "Tell us about your process and we will arrange a live demonstration of the system.",
     "ct.mail": "Email", "ct.phone": "Phone",
     "fm.name": "Name", "fm.company": "Company", "fm.email": "Email", "fm.topic": "Area of interest", "fm.opt.services": "Services", "fm.message": "Message",
@@ -1098,10 +1196,18 @@ section { padding: 96px 0; }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  // ---------- Console example animates only while it is on screen ----------
+  var consoleDemo = document.querySelector(".console");
+  if (consoleDemo && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { consoleDemo.classList.toggle("is-live", entry.isIntersecting); });
+    }, { threshold: 0.35 }).observe(consoleDemo);
+  } else if (consoleDemo) { consoleDemo.classList.add("is-live"); }
+
   // ---------- Reveal on scroll (content stays visible without it) ----------
   var canAnimate = "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (canAnimate) {
-    var targets = document.querySelectorAll(".head-center, .head-left, .compare-card, .line, .card, .step, .tune-step, .tune-panel, .tune-benefits, .enlace-grid > *, .secure, .about > *, .post-card, .contact, .band p");
+    var targets = document.querySelectorAll(".head-center, .head-left, .compare-card, .line, .card, .step, .tune-step, .tune-panel, .tune-benefits, .enlace-grid > *, .secure, .eco-panel, .agent-copy, .console, .services-grid > *, .about > *, .post-card, .contact");
     var viewportHeight = window.innerHeight;
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -1119,11 +1225,29 @@ section { padding: 96px 0; }
 
   // ---------- Product buttons preselect the topic in the contact form ----------
   var form = document.getElementById("contact-form");
+  function selectTopic(topic) {
+    if (!form || !topic) { return; }
+    var known = Array.prototype.some.call(form.elements.topic.options, function (option) { return option.value === topic; });
+    if (known) { form.elements.topic.value = topic; }
+  }
   document.querySelectorAll("[data-topic]").forEach(function (link) {
-    link.addEventListener("click", function () {
-      form.elements.topic.value = link.getAttribute("data-topic");
-    });
+    link.addEventListener("click", function () { selectTopic(link.getAttribute("data-topic")); });
   });
+  // Links from other pages can carry the product, for example index.html?topic=Pulso#contacto
+  try { selectTopic(new URLSearchParams(window.location.search).get("topic")); } catch (err) { /* older browsers */ }
+
+  // ---------- Mobile demo button: hidden while a form, the footer or the top of the page is on screen ----------
+  var mobileCta = document.querySelector(".mobile-cta");
+  if (mobileCta && "IntersectionObserver" in window) {
+    var quietZones = document.querySelectorAll(".hero, #contacto, #opc-enlace, .site-footer, .tune-result");
+    quietZones.forEach(function (zone) { zone._seen = false; });
+    var zoneObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { entry.target._seen = entry.isIntersecting; });
+      var anyVisible = Array.prototype.some.call(quietZones, function (zone) { return zone._seen; });
+      mobileCta.classList.toggle("is-on", !anyVisible);
+    });
+    quietZones.forEach(function (zone) { zoneObserver.observe(zone); });
+  }
 
   // ---------- HubSpot forms: both site forms are registered there ----------
   var HUBSPOT_PORTAL_ID = "52380381";
@@ -1163,7 +1287,7 @@ section { padding: 96px 0; }
     downloadStatus.classList.toggle("is-error", Boolean(isError));
   }
 
-  downloadForm.addEventListener("submit", function (event) {
+  if (downloadForm) { downloadForm.addEventListener("submit", function (event) {
     event.preventDefault();
     var text = MESSAGES[currentLang];
     var data = {
@@ -1198,7 +1322,7 @@ section { padding: 96px 0; }
       })
       .catch(function () { showDownloadStatus(text.dlFailed, true); })
       .then(function () { submitButton.disabled = false; });
-  });
+  }); }
 
   // ---------- Contact form: registered in HubSpot, any email address is accepted ----------
   var status = document.getElementById("form-status");
@@ -1209,7 +1333,7 @@ section { padding: 96px 0; }
     status.classList.toggle("is-error", Boolean(isError));
   }
 
-  form.addEventListener("submit", function (event) {
+  if (form) { form.addEventListener("submit", function (event) {
     event.preventDefault();
     var text = MESSAGES[currentLang];
     var message = form.elements.message.value.trim();
@@ -1243,7 +1367,7 @@ section { padding: 96px 0; }
       })
       .catch(function () { showFormStatus(text.failed, true); })
       .then(function () { sendButton.disabled = false; });
-  });
+  }); }
 })();
 </script>
 <script src="consent.js" defer></script>

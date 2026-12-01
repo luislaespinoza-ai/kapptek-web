@@ -1,3 +1,5 @@
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/inter-latin.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: swap; src: url("../fonts/jetbrains-mono-latin.woff2") format("woff2"); }
 /* Kapptek blog: shares the palette and header of the main site. */
 :root {
   color-scheme: light;
@@ -69,7 +71,7 @@ html[lang="en"] [data-l="en"] { display: revert; }
 .more-title { font-size: 28px; font-weight: 900; letter-spacing: -0.03em; margin-bottom: 28px; }
 .post-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .post-grid.two { grid-template-columns: repeat(2, 1fr); }
-.post-card { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: 28px; overflow: hidden; text-decoration: none; box-shadow: var(--shadow); transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+.post-card { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; text-decoration: none; box-shadow: var(--shadow); transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
 .post-card:hover { transform: translateY(-5px); border-color: rgba(var(--accent-rgb),0.45); box-shadow: 0 30px 56px -24px rgba(var(--dark-rgb),0.35), 0 2px 6px rgba(var(--dark-rgb),0.05); }
 .post-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .post-card-body { padding: 26px 28px 28px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; flex: 1; }
@@ -96,7 +98,7 @@ html[lang="en"] [data-l="en"] { display: revert; }
 .post-example { margin-top: 28px; background: var(--mist); border-left: 4px solid var(--orange); border-radius: 0 20px 20px 0; padding: 24px 28px; }
 .post-example p { margin-top: 12px; font-size: 17px; }
 .post-example .post-example-label { margin-top: 0; font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); }
-.post-cta { margin-top: 56px; background: var(--dark-deep); color: #fff; border-radius: 28px; padding: 36px 40px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+.post-cta { margin-top: 56px; background: var(--dark-deep); color: #fff; border-radius: 20px; padding: 36px 40px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
 .post-cta h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin: 0; }
 .post-cta p { margin-top: 10px; font-size: 16px; line-height: 1.5; color: #cbd5e1; }
 .post-cta .pill { color: var(--cta-ink); }
@@ -133,12 +135,12 @@ html[lang="en"] [data-l="en"] { display: revert; }
 }
 
 /* Collapsible cookie list (privacy policy) */
-.cookie-list { margin-top: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--mist); padding: 0 20px; }
+.cookie-list { margin-top: 24px; border: 1px solid var(--line); border-radius: 10px; background: var(--mist); padding: 0 20px; }
 .cookie-list summary { cursor: pointer; padding: 16px 0; font-size: 16px; font-weight: 700; color: var(--navy); }
 .cookie-list summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; border-radius: 4px; }
 .cookie-list[open] { padding-bottom: 20px; }
 .cookie-list h3 { margin-top: 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); }
-.cookie-list .table-scroll { margin-top: 10px; overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+.cookie-list .table-scroll { margin-top: 10px; overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
 .cookie-list table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
 .cookie-list th, .cookie-list td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
 .cookie-list th { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--navy); }
